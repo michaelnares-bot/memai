@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { remainingCharacters } from "./app.js";
+import { remainingCharacters } from "./memory-utils.js";
 
 test("remainingCharacters reports available capacity", () => {
   assert.equal(remainingCharacters("hello"), 175);

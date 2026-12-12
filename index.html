@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
@@ -20,22 +20,25 @@
   <body>
     <main>
       <section class="gallery-section" id="gallery">
-        <div class="draggable-names">
-          <div class="name-box" draggable="true">Skipper</div>
-          <div class="name-box" draggable="true">Ginger</div>
+        <div class="score-board" aria-live="polite" aria-label="Character match score">
+          <span class="score-label">Score</span>
+          <span class="score-value"><span id="score-correct">0</span>/<span id="score-total">0</span></span>
+          <span class="lives-label">Lives</span>
+          <span class="lives-value" id="lives-value" aria-label="3 lives">3</span>
         </div>
-
-        <div class="image-gallery">
-          <div class="image-card" style="background-image: url('images/captain.jpg')" data-secret="Skipper">
-            <div class="card-label"></div>
-          </div>
-          <div class="image-card" style="background-image: url('images/redhead-woman.jpg')" data-secret="Ginger">
-            <div class="card-label"></div>
-          </div>
+        <div class="success-message" role="status" aria-live="polite" hidden>
+          You got all of the people in Gilligan's Island correct
         </div>
+        <div class="game-over" role="dialog" aria-modal="true" aria-labelledby="game-over-title" hidden>
+          <h2 id="game-over-title">Game Over</h2>
+          <button class="try-again-button" type="button">Try Again</button>
+        </div>
+        <div class="draggable-names"></div>
+        <div class="image-gallery"></div>
       </section>
     </main>
 
-    <script type="module" src="app.js"></script>
+    <script src="characters-data.js" defer></script>
+    <script src="app.js" defer></script>
   </body>
 </html>

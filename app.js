@@ -1,8 +1,8 @@
-export function remainingCharacters(value, limit = 180) {
+function remainingCharacters(value, limit = 180) {
   return Math.max(0, limit - value.length);
 }
 
-export function createMemoryMarkup(text) {
+function createMemoryMarkup(text) {
   const article = document.createElement("article");
   article.className = "idea-card new-card";
 
@@ -24,6 +24,303 @@ export function createMemoryMarkup(text) {
   return article;
 }
 
+function shuffle(items) {
+  const shuffled = [...items];
+  for (let i = shuffled.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
+let lives = 3;
+let gameOver = false;
+
+function clearCardAssignment(card) {
+  const label = card.querySelector(".card-label");
+  if (!label) {
+    return;
+  }
+
+  label.textContent = "";
+  label.draggable = false;
+  card.dataset.assignedName = "";
+  card.dataset.lastAttemptName = "";
+  card.classList.remove("has-label", "correct", "incorrect");
+}
+
+function refreshNameUsage() {
+  const assignedNames = new Set(
+    Array.from(document.querySelectorAll(".image-card"))
+      .map((card) => card.dataset.assignedName)
+      .filter(Boolean),
+  );
+
+  document.querySelectorAll(".name-box").forEach((box) => {
+    const isUsed = assignedNames.has(box.textContent);
+    box.classList.toggle("used", isUsed);
+    box.setAttribute("aria-disabled", String(isUsed));
+  });
+}
+
+function refreshScore() {
+  const cards = Array.from(document.querySelectorAll(".image-card"));
+  const correctCount = cards.filter(
+    (card) =>
+      card.dataset.assignedName &&
+      card.dataset.assignedName === card.dataset.secret,
+  ).length;
+
+  const correctValue = document.querySelector("#score-correct");
+  const totalValue = document.querySelector("#score-total");
+  const scoreBoard = document.querySelector(".score-board");
+  const successMessage = document.querySelector(".success-message");
+
+  if (correctValue) {
+    correctValue.textContent = String(correctCount);
+  }
+  if (totalValue) {
+    totalValue.textContent = String(cards.length);
+  }
+  if (scoreBoard) {
+    scoreBoard.setAttribute("aria-label", `Character match score: ${correctCount} out of ${cards.length}`);
+  }
+  if (successMessage) {
+    const isComplete = cards.length > 0 && correctCount === cards.length;
+    const groupName = document.body.dataset.groupName || "Gilligan's Island";
+
+    successMessage.textContent = `You got all of the people in ${groupName} correct`;
+    successMessage.hidden = !isComplete;
+  }
+}
+
+function loseLife(card, draggedName) {
+  if (gameOver) {
+    return;
+  }
+
+  const previousAttempt = card.dataset.lastAttemptName;
+  if (previousAttempt === draggedName) {
+    return;
+  }
+
+  card.dataset.lastAttemptName = draggedName;
+  lives = Math.max(0, lives - 1);
+
+  const livesValue = document.querySelector("#lives-value");
+  const scoreBoard = document.querySelector(".score-board");
+  if (livesValue) {
+    livesValue.textContent = String(lives);
+    livesValue.setAttribute("aria-label", `${lives} ${lives === 1 ? "life" : "lives"}`);
+  }
+  if (scoreBoard) {
+    scoreBoard.classList.remove("losing-life");
+    void scoreBoard.offsetWidth;
+    scoreBoard.classList.add("losing-life");
+  }
+
+  if (lives === 0) {
+    gameOver = true;
+    const gameOverMessage = document.querySelector(".game-over");
+    if (gameOverMessage) {
+      gameOverMessage.hidden = false;
+    }
+  }
+}
+
+function applyDroppedName(card, draggedName, sourceCardId = null) {
+  if (gameOver) {
+    return;
+  }
+
+  const secretValue = card.dataset.secret;
+  const label = card.querySelector(".card-label");
+
+  if (!label || !draggedName) {
+    return;
+  }
+
+  if (sourceCardId && sourceCardId !== card.dataset.cardId) {
+    const sourceCard = document.querySelector(`.image-card[data-card-id="${sourceCardId}"]`);
+    if (sourceCard) {
+      clearCardAssignment(sourceCard);
+    }
+  }
+
+  label.textContent = draggedName;
+  label.draggable = false;
+  card.classList.add("has-label");
+  card.classList.remove("correct", "incorrect");
+  card.dataset.assignedName = draggedName;
+
+  if (draggedName === secretValue) {
+    card.classList.add("correct");
+    card.dataset.lastAttemptName = "";
+  } else {
+    card.classList.add("incorrect");
+    loseLife(card, draggedName);
+  }
+
+  refreshNameUsage();
+  refreshScore();
+}
+
+function parseDragPayload(dataTransfer) {
+  const rawPayload = dataTransfer.getData("application/x-memai-drag");
+  if (rawPayload) {
+    try {
+      const payload = JSON.parse(rawPayload);
+      if (payload && typeof payload.name === "string") {
+        return payload;
+      }
+    } catch {
+      // Fallback to text/plain below.
+    }
+  }
+
+  const fallbackName = dataTransfer.getData("text/plain");
+  if (!fallbackName) {
+    return null;
+  }
+
+  return {
+    name: fallbackName,
+    source: "name-box",
+    sourceCardId: null,
+  };
+}
+
+async function loadCharacterPayload() {
+  const normalizePayload = (payload, sourceName) => {
+    if (!payload || !Array.isArray(payload.characters)) {
+      throw new Error(`${sourceName} does not contain a valid characters array`);
+    }
+
+    window.memaiCharactersData = payload;
+    return payload;
+  };
+
+  const loadFromIframe = () =>
+    new Promise((resolve, reject) => {
+      const frame = document.createElement("iframe");
+      frame.style.display = "none";
+      frame.src = "./characters.json";
+
+      const cleanup = () => {
+        frame.remove();
+      };
+
+      frame.addEventListener("load", () => {
+        try {
+          const text = frame.contentDocument?.body?.textContent?.trim();
+          if (!text) {
+            cleanup();
+            reject(new Error("characters.json iframe returned empty content"));
+            return;
+          }
+
+          const payload = JSON.parse(text);
+          cleanup();
+          resolve(payload);
+        } catch (error) {
+          cleanup();
+          reject(new Error(`Unable to parse characters.json from iframe: ${error.message}`));
+        }
+      });
+
+      frame.addEventListener("error", () => {
+        cleanup();
+        reject(new Error("characters.json iframe load failed"));
+      });
+
+      document.body.append(frame);
+    });
+
+  try {
+    const response = await fetch("./characters.json", { cache: "no-store" });
+    if (!response.ok) {
+      throw new Error(`Could not load characters.json (${response.status})`);
+    }
+
+    const payload = await response.json();
+    return normalizePayload(payload, "characters.json");
+  } catch (fetchError) {
+    console.warn("Fetch load failed for characters.json, trying iframe fallback.", fetchError);
+  }
+
+  try {
+    const iframePayload = await loadFromIframe();
+    return normalizePayload(iframePayload, "characters.json iframe");
+  } catch (iframeError) {
+    console.warn("Iframe load failed for characters.json, trying characters-data.js fallback.", iframeError);
+  }
+
+  if (window.memaiCharactersData && Array.isArray(window.memaiCharactersData.characters)) {
+    return normalizePayload(window.memaiCharactersData, "characters-data.js fallback");
+  }
+
+  throw new Error("Unable to load character data from characters.json or characters-data.js");
+}
+
+async function loadGroupCharacters(groupName) {
+  const payload = await loadCharacterPayload();
+  if (!Array.isArray(payload.characters)) {
+    throw new Error("Character data must include a characters array");
+  }
+
+  const groupCharacters = payload.characters.filter(
+    (item) =>
+      item &&
+      item.Group === groupName &&
+      typeof item.Character === "string" &&
+      typeof item.Picture === "string",
+  );
+
+  if (groupCharacters.length === 0) {
+    throw new Error(`No characters found for group: ${groupName}`);
+  }
+
+  return groupCharacters;
+}
+
+function renderGallery(characters) {
+  const namesContainer = document.querySelector(".draggable-names");
+  const galleryContainer = document.querySelector(".image-gallery");
+
+  if (!namesContainer || !galleryContainer) {
+    throw new Error("Gallery containers are missing from index.html");
+  }
+
+  namesContainer.textContent = "";
+  galleryContainer.textContent = "";
+
+  const shuffledNames = shuffle(characters);
+  const shuffledCards = shuffle(characters);
+
+  shuffledNames.forEach((character) => {
+    const nameBox = document.createElement("div");
+    nameBox.className = "name-box";
+    nameBox.draggable = true;
+    nameBox.textContent = character.Character;
+    namesContainer.append(nameBox);
+  });
+
+  shuffledCards.forEach((character, index) => {
+    const card = document.createElement("div");
+    card.className = "image-card";
+    card.dataset.cardId = `card-${index}`;
+    card.dataset.secret = character.Character;
+    card.dataset.assignedName = "";
+    card.style.backgroundImage = `url("images/${encodeURIComponent(character.Picture)}")`;
+
+    const label = document.createElement("div");
+    label.className = "card-label";
+    label.draggable = false;
+    card.append(label);
+    galleryContainer.append(card);
+  });
+}
+
 function initializeGallery() {
   const nameBoxes = document.querySelectorAll(".name-box");
   const imageCards = document.querySelectorAll(".image-card");
@@ -31,32 +328,52 @@ function initializeGallery() {
   let isPointerDragging = false;
   let offsetX = 0;
   let offsetY = 0;
+  let draggedLabel = null;
+  let draggedLabelCard = null;
+  let draggedLabelSource = null;
 
-  // Handle pointer-based dragging (more reliable than HTML5 drag-drop)
   nameBoxes.forEach((box) => {
     box.addEventListener("pointerdown", (e) => {
       if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (box.classList.contains("used")) return;
+      const rect = box.getBoundingClientRect();
+
       draggedBox = box;
       isPointerDragging = true;
-      box.classList.add("dragging");
-      
-      // Calculate offset from cursor to box center
-      const rect = box.getBoundingClientRect();
       offsetX = e.clientX - rect.left;
       offsetY = e.clientY - rect.top;
-      
+      box.style.width = `${rect.width}px`;
+      box.style.left = `${rect.left}px`;
+      box.style.top = `${rect.top}px`;
+      box.classList.add("dragging");
+
       e.preventDefault();
     });
   });
 
   document.addEventListener("pointermove", (e) => {
+    if (draggedLabel) {
+      draggedLabel.style.left = `${e.clientX - offsetX}px`;
+      draggedLabel.style.top = `${e.clientY - offsetY}px`;
+
+      imageCards.forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        const isHovering =
+          e.clientX >= rect.left &&
+          e.clientX <= rect.right &&
+          e.clientY >= rect.top &&
+          e.clientY <= rect.bottom;
+
+        card.classList.toggle("drag-over", isHovering);
+      });
+      return;
+    }
+
     if (!isPointerDragging || !draggedBox) return;
 
-    // Position the dragged box at the cursor
-    draggedBox.style.left = (e.clientX - offsetX) + "px";
-    draggedBox.style.top = (e.clientY - offsetY) + "px";
+    draggedBox.style.left = `${e.clientX - offsetX}px`;
+    draggedBox.style.top = `${e.clientY - offsetY}px`;
 
-    // Check if hovering over any image card
     imageCards.forEach((card) => {
       const rect = card.getBoundingClientRect();
       const isHovering =
@@ -68,14 +385,43 @@ function initializeGallery() {
       if (isHovering) {
         card.classList.add("drag-over");
       } else {
-        card.classList.remove("drag-over");
-        card.classList.remove("correct");
-        card.classList.remove("incorrect");
+        card.classList.remove("drag-over", "correct", "incorrect");
       }
     });
   });
 
   document.addEventListener("pointerup", (e) => {
+    if (draggedLabel) {
+      let droppedCard = null;
+
+      imageCards.forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        const isHovering =
+          e.clientX >= rect.left &&
+          e.clientX <= rect.right &&
+          e.clientY >= rect.top &&
+          e.clientY <= rect.bottom;
+
+        card.classList.remove("drag-over");
+        if (isHovering) {
+          droppedCard = card;
+        }
+      });
+
+      if (droppedCard) {
+        applyDroppedName(droppedCard, draggedLabel.textContent, draggedLabelCard?.dataset.cardId);
+      }
+
+      if (draggedLabelSource) {
+        draggedLabelSource.style.visibility = "";
+      }
+      draggedLabel.remove();
+      draggedLabel = null;
+      draggedLabelCard = null;
+      draggedLabelSource = null;
+      return;
+    }
+
     if (!isPointerDragging || !draggedBox) {
       imageCards.forEach((card) => {
         card.classList.remove("drag-over");
@@ -85,7 +431,6 @@ function initializeGallery() {
       return;
     }
 
-    // Check which card is under the cursor at release
     imageCards.forEach((card) => {
       const rect = card.getBoundingClientRect();
       const isHovering =
@@ -95,42 +440,96 @@ function initializeGallery() {
         e.clientY <= rect.bottom;
 
       if (isHovering) {
-        const draggedName = draggedBox.textContent;
-        const secretValue = card.dataset.secret;
-        const label = card.querySelector(".card-label");
-        
-        if (label) {
-          label.textContent = draggedName;
-          card.classList.add("has-label");
-          
-          // Remove all previous state classes
-          card.classList.remove("drag-over", "correct", "incorrect");
-          
-          // Check if the name matches the secret value
-          if (draggedName === secretValue) {
-            card.classList.add("correct");
-          } else {
-            card.classList.add("incorrect");
-          }
-        }
+        card.classList.remove("drag-over");
+        applyDroppedName(card, draggedBox.textContent);
       } else {
         card.classList.remove("drag-over");
       }
     });
 
-    // Reset the dragged box to original position
     draggedBox.style.left = "";
     draggedBox.style.top = "";
+    draggedBox.style.width = "";
     draggedBox.classList.remove("dragging");
     isPointerDragging = false;
     draggedBox = null;
   });
 
-  // Also keep HTML5 drag-drop as fallback
   nameBoxes.forEach((box) => {
     box.addEventListener("dragstart", (e) => {
+      if (box.classList.contains("used")) {
+        e.preventDefault();
+        return;
+      }
       e.dataTransfer.effectAllowed = "copy";
       e.dataTransfer.setData("text/plain", box.textContent);
+      e.dataTransfer.setData(
+        "application/x-memai-drag",
+        JSON.stringify({
+          name: box.textContent,
+          source: "name-box",
+          sourceCardId: null,
+        }),
+      );
+    });
+  });
+
+  imageCards.forEach((card) => {
+    const label = card.querySelector(".card-label");
+    if (!label) return;
+
+    label.draggable = false;
+    label.addEventListener("pointerdown", (e) => {
+      if (!label.textContent) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+
+      const rect = label.getBoundingClientRect();
+      const ghost = document.createElement("div");
+      ghost.className = "name-box dragging-name-ghost";
+      ghost.textContent = label.textContent;
+      ghost.style.position = "fixed";
+      ghost.style.display = "block";
+      ghost.style.left = `${rect.left}px`;
+      ghost.style.top = `${rect.top}px`;
+      ghost.style.width = "max-content";
+      ghost.style.maxWidth = "none";
+      ghost.style.transform = "none";
+      ghost.style.pointerEvents = "none";
+      ghost.style.zIndex = "2000";
+      ghost.style.visibility = "visible";
+      ghost.style.opacity = "1";
+      document.body.append(ghost);
+
+      draggedLabel = ghost;
+      draggedLabelCard = card;
+      draggedLabelSource = label;
+      offsetX = ghost.offsetWidth / 2;
+      offsetY = ghost.offsetHeight / 2;
+      ghost.style.left = `${e.clientX - offsetX}px`;
+      ghost.style.top = `${e.clientY - offsetY}px`;
+      label.style.visibility = "hidden";
+      label.setPointerCapture?.(e.pointerId);
+
+      e.preventDefault();
+      e.stopPropagation();
+    });
+
+    label.addEventListener("dragstart", (e) => {
+      if (!label.textContent) {
+        e.preventDefault();
+        return;
+      }
+
+      e.dataTransfer.effectAllowed = "move";
+      e.dataTransfer.setData("text/plain", label.textContent);
+      e.dataTransfer.setData(
+        "application/x-memai-drag",
+        JSON.stringify({
+          name: label.textContent,
+          source: "card-label",
+          sourceCardId: card.dataset.cardId,
+        }),
+      );
     });
   });
 
@@ -155,32 +554,55 @@ function initializeGallery() {
     card.addEventListener("drop", (e) => {
       e.preventDefault();
       card.classList.remove("drag-over");
-      
-      const draggedName = e.dataTransfer.getData("text/plain");
-      const secretValue = card.dataset.secret;
-      
-      if (draggedName) {
-        const label = card.querySelector(".card-label");
-        if (label) {
-          label.textContent = draggedName;
-          card.classList.add("has-label");
-          
-          // Check if the name matches the secret value
-          if (draggedName === secretValue) {
-            card.classList.add("correct");
-          } else {
-            card.classList.add("incorrect");
-          }
-        }
+      const payload = parseDragPayload(e.dataTransfer);
+      if (!payload) {
+        return;
       }
+      applyDroppedName(card, payload.name, payload.sourceCardId);
     });
   });
 }
 
-function initializeWebsite() {
+async function initializeWebsite() {
+  const gallerySection = document.querySelector("#gallery");
+
+  if (!gallerySection) {
+    throw new Error("Could not find gallery section");
+  }
+
+  const groupName = "Gilligan's Island";
+  document.body.dataset.groupName = groupName;
+  lives = 3;
+  gameOver = false;
+  const livesValue = document.querySelector("#lives-value");
+  if (livesValue) {
+    livesValue.textContent = "3";
+  }
+  document.querySelector(".game-over")?.setAttribute("hidden", "");
+  document.querySelector(".success-message")?.setAttribute("hidden", "");
+
+  const characters = await loadGroupCharacters(groupName);
+  renderGallery(characters);
   initializeGallery();
+  refreshScore();
+
+  const tryAgainButton = document.querySelector(".try-again-button");
+  tryAgainButton?.addEventListener("click", () => {
+    window.location.reload();
+  });
 }
 
+window.memaiUtils = {
+  remainingCharacters,
+  createMemoryMarkup,
+};
+
 if (typeof document !== "undefined") {
-  initializeWebsite();
+  initializeWebsite().catch((error) => {
+    const gallerySection = document.querySelector("#gallery");
+    if (gallerySection) {
+      gallerySection.textContent = error.message;
+    }
+    throw error;
+  });
 }

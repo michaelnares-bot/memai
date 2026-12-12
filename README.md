@@ -13,6 +13,9 @@ npm test
 npm run build
 ```
 
+`npm run build` automatically syncs `characters-data.js` from
+`characters.json` so the browser fallback data stays current.
+
 Open `index.html` directly or serve the project with any static-file server.
 
 ## Deployment
