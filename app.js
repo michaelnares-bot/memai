@@ -88,8 +88,10 @@ function refreshScore() {
   if (successMessage) {
     const isComplete = cards.length > 0 && correctCount === cards.length;
     const groupName = document.body.dataset.groupName || "Gilligan's Island";
-
-    successMessage.textContent = `You got all of the people in ${groupName} correct`;
+    const successText = successMessage.querySelector(".success-message-text");
+    if (successText) {
+      successText.textContent = `You got all of the people in ${groupName} correct`;
+    }
     successMessage.hidden = !isComplete;
   }
 }
@@ -786,6 +788,8 @@ async function initializeWebsite() {
     document.body.dataset.groupName = groupName;
     lives = 3;
     gameOver = false;
+    document.body.classList.add("game-active");
+    document.querySelector(".group-selector")?.classList.add("group-selector-compact");
 
     const livesValue = document.querySelector("#lives-value");
     if (livesValue) {
@@ -818,10 +822,39 @@ async function initializeWebsite() {
 
   const tryAgainButton = document.querySelector(".try-again-button");
   tryAgainButton?.addEventListener("click", () => {
-    window.location.reload();
+    const activeGroup = document.body.dataset.groupName;
+    if (activeGroup) {
+      startGroupGame(activeGroup).catch((error) => {
+        gallerySection.textContent = error.message;
+      });
+    }
   });
 
-  await startGroupGame("Gilligan's Island");
+  const retrySuccessButton = document.querySelector(".retry-button");
+  retrySuccessButton?.addEventListener("click", () => {
+    const activeGroup = document.body.dataset.groupName;
+    if (activeGroup) {
+      startGroupGame(activeGroup).catch((error) => {
+        gallerySection.textContent = error.message;
+      });
+    }
+  });
+
+  document.querySelectorAll(".choose-category-button").forEach((button) => {
+    button.addEventListener("click", () => {
+      document.body.classList.remove("game-active");
+      document.querySelector(".group-selector")?.classList.remove("group-selector-compact");
+      document.querySelector(".success-message")?.setAttribute("hidden", "");
+      document.querySelector(".game-over")?.setAttribute("hidden", "");
+      document.querySelector(".draggable-names").textContent = "";
+      document.querySelector(".image-gallery").textContent = "";
+      document.body.dataset.groupName = "";
+      lives = 3;
+      gameOver = false;
+      document.querySelectorAll(".group-button").forEach((item) => item.classList.remove("active"));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
 
   const scoreBoard = document.querySelector(".score-board");
   const updateCompactScore = () => {

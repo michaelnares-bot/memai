@@ -161,6 +161,48 @@ main {
   transform: scale(1.03);
 }
 
+.group-selector-compact {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  width: auto;
+  max-width: calc(100vw - 260px);
+  padding: 8px;
+  transition:
+    transform 220ms ease,
+    opacity 220ms ease;
+}
+
+.group-selector-compact .group-selector-label {
+  width: auto;
+  margin-right: 4px;
+  font-size: 16px;
+}
+
+.group-selector-compact .group-button {
+  min-width: 0;
+  padding: 7px 10px;
+  font-size: 15px;
+}
+
+.score-board,
+.tap-instruction,
+.draggable-names,
+.image-gallery {
+  display: none;
+}
+
+body.game-active .score-board,
+body.game-active .tap-instruction,
+body.game-active .draggable-names,
+body.game-active .image-gallery {
+  display: flex;
+}
+
+body.game-active .group-selector {
+  display: none;
+}
+
 .score-board {
   position: fixed;
   top: 18px;
@@ -298,6 +340,35 @@ main {
 
 .success-message[hidden] {
   display: none;
+}
+
+.success-message-text {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.result-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.retry-button,
+.choose-category-button,
+.try-again-button {
+  min-width: 150px;
+  padding: 11px 16px;
+  border: var(--gi-name-border-width) solid var(--gi-color-name-border);
+  border-radius: var(--gi-name-radius);
+  background: var(--gi-color-name-bg);
+  color: var(--gi-color-name-text);
+  box-shadow: var(--gi-shadow-name);
+  font-family: var(--gi-font-display);
+  font-size: clamp(17px, 2vw, 24px);
+  letter-spacing: var(--gi-label-letter-spacing);
+  text-transform: uppercase;
+  cursor: pointer;
 }
 
 .game-over {

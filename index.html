@@ -21,7 +21,7 @@
     <main>
       <section class="gallery-section" id="gallery">
         <div class="group-selector" aria-label="Choose a character group">
-          <span class="group-selector-label">Choose Group</span>
+          <span class="group-selector-label">Choose Category</span>
           <button class="group-button" type="button" data-group="Gilligan's Island">
             Gilligan's Island
           </button>
@@ -36,11 +36,18 @@
           <span class="lives-value" id="lives-value" aria-label="3 lives">3</span>
         </div>
         <div class="success-message" role="status" aria-live="polite" hidden>
-          You got all of the people in Gilligan's Island correct
+          <span class="success-message-text"></span>
+          <div class="result-actions">
+            <button class="retry-button" type="button">Try Again</button>
+            <button class="choose-category-button" type="button">Choose a Category</button>
+          </div>
         </div>
         <div class="game-over" role="dialog" aria-modal="true" aria-labelledby="game-over-title" hidden>
           <h2 id="game-over-title">Game Over</h2>
-          <button class="try-again-button" type="button">Try Again</button>
+          <div class="result-actions">
+            <button class="try-again-button" type="button">Try Again</button>
+            <button class="choose-category-button" type="button">Choose a Category</button>
+          </div>
         </div>
         <div class="tap-instruction">Mobile: tap a name, then tap its picture</div>
         <div class="draggable-names"></div>
