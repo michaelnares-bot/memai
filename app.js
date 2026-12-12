@@ -754,6 +754,19 @@ async function initializeWebsite() {
   tryAgainButton?.addEventListener("click", () => {
     window.location.reload();
   });
+
+  const scoreBoard = document.querySelector(".score-board");
+  const updateCompactScore = () => {
+    if (!scoreBoard) return;
+
+    const shouldCompact = window.innerWidth <= 768 && window.scrollY > 80;
+    scoreBoard.classList.toggle("compact", shouldCompact);
+    document.body.classList.toggle("score-compact", shouldCompact);
+  };
+
+  updateCompactScore();
+  window.addEventListener("scroll", updateCompactScore, { passive: true });
+  window.addEventListener("resize", updateCompactScore);
 }
 
 window.memaiUtils = {
