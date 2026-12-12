@@ -324,6 +324,7 @@ function renderGallery(characters) {
 function initializeGallery() {
   const nameBoxes = document.querySelectorAll(".name-box");
   const imageCards = document.querySelectorAll(".image-card");
+  const namesContainer = document.querySelector(".draggable-names");
   let draggedBox = null;
   let isPointerDragging = false;
   let offsetX = 0;
@@ -343,6 +344,35 @@ function initializeGallery() {
   let labelDragStartY = 0;
   let labelDidMove = false;
 
+  const isCardProtectedByNameTray = (card) => {
+    if (!namesContainer || window.innerWidth > 768) {
+      return false;
+    }
+
+    const trayRect = namesContainer.getBoundingClientRect();
+    const cardRect = card.getBoundingClientRect();
+
+    return (
+      trayRect.left < cardRect.right &&
+      trayRect.right > cardRect.left &&
+      trayRect.top < cardRect.bottom &&
+      trayRect.bottom > cardRect.top
+    );
+  };
+
+  const refreshCardProtection = () => {
+    imageCards.forEach((card) => {
+      card.classList.toggle(
+        "name-tray-overlap",
+        isCardProtectedByNameTray(card),
+      );
+    });
+  };
+
+  refreshCardProtection();
+  window.addEventListener("scroll", refreshCardProtection, { passive: true });
+  window.addEventListener("resize", refreshCardProtection);
+
   const stopAutoScroll = () => {
     if (autoScrollFrame) {
       cancelAnimationFrame(autoScrollFrame);
@@ -361,7 +391,10 @@ function initializeGallery() {
         dragPointerY >= rect.top &&
         dragPointerY <= rect.bottom;
 
-      card.classList.toggle("drag-over", isHovering);
+      card.classList.toggle(
+        "drag-over",
+        isHovering && !isCardProtectedByNameTray(card),
+      );
     });
   };
 
@@ -449,7 +482,10 @@ function initializeGallery() {
           e.clientY >= rect.top &&
           e.clientY <= rect.bottom;
 
-        card.classList.toggle("drag-over", isHovering);
+        card.classList.toggle(
+          "drag-over",
+          isHovering && !isCardProtectedByNameTray(card),
+        );
       });
       return;
     }
@@ -473,7 +509,7 @@ function initializeGallery() {
         e.clientY >= rect.top &&
         e.clientY <= rect.bottom;
 
-      if (isHovering) {
+      if (isHovering && !isCardProtectedByNameTray(card)) {
         card.classList.add("drag-over");
       } else {
         card.classList.remove("drag-over", "correct", "incorrect");
@@ -514,7 +550,7 @@ function initializeGallery() {
             box.textContent === selectedName && !box.classList.contains("used"),
           );
         });
-      } else if (droppedCard) {
+      } else       if (droppedCard && !isCardProtectedByNameTray(droppedCard)) {
         applyDroppedName(droppedCard, draggedLabel.textContent, draggedLabelCard?.dataset.cardId);
       }
 
@@ -546,7 +582,7 @@ function initializeGallery() {
         e.clientY >= rect.top &&
         e.clientY <= rect.bottom;
 
-      if (isHovering) {
+      if (isHovering && !isCardProtectedByNameTray(card)) {
         card.classList.remove("drag-over");
         applyDroppedName(card, draggedBox.textContent);
       } else {
@@ -686,12 +722,18 @@ function initializeGallery() {
     card.addEventListener("dragover", (e) => {
       e.preventDefault();
       e.dataTransfer.dropEffect = "copy";
-      card.classList.add("drag-over");
+      if (!isCardProtectedByNameTray(card)) {
+        card.classList.add("drag-over");
+      } else {
+        card.classList.remove("drag-over");
+      }
     });
 
     card.addEventListener("dragenter", (e) => {
       e.preventDefault();
-      card.classList.add("drag-over");
+      if (!isCardProtectedByNameTray(card)) {
+        card.classList.add("drag-over");
+      }
     });
 
     card.addEventListener("dragleave", (e) => {
@@ -707,6 +749,9 @@ function initializeGallery() {
       if (!selectedName || gameOver) {
         return;
       }
+      if (isCardProtectedByNameTray(card)) {
+        return;
+      }
 
       applyDroppedName(card, selectedName);
       selectedName = null;
@@ -718,6 +763,9 @@ function initializeGallery() {
     card.addEventListener("drop", (e) => {
       e.preventDefault();
       card.classList.remove("drag-over");
+      if (isCardProtectedByNameTray(card)) {
+        return;
+      }
       const payload = parseDragPayload(e.dataTransfer);
       if (!payload) {
         return;

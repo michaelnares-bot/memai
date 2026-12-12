@@ -436,6 +436,11 @@ main {
   box-shadow: var(--gi-shadow-card), 0 0 34px var(--gi-color-highlight-drag);
 }
 
+.image-card.name-tray-overlap {
+  cursor: not-allowed;
+  filter: saturate(0.88);
+}
+
 .image-card.correct {
   box-shadow: var(--gi-shadow-card), 0 0 34px var(--gi-color-highlight-correct);
   border-color: var(--gi-color-highlight-correct-border);
