@@ -331,6 +331,74 @@ function initializeGallery() {
   let draggedLabel = null;
   let draggedLabelCard = null;
   let draggedLabelSource = null;
+  let dragPointerX = 0;
+  let dragPointerY = 0;
+  let dragPointerType = "";
+  let autoScrollFrame = null;
+  let selectedName = null;
+  let nameDragStartX = 0;
+  let nameDragStartY = 0;
+  let nameDidMove = false;
+  let labelDragStartX = 0;
+  let labelDragStartY = 0;
+  let labelDidMove = false;
+
+  const stopAutoScroll = () => {
+    if (autoScrollFrame) {
+      cancelAnimationFrame(autoScrollFrame);
+      autoScrollFrame = null;
+    }
+  };
+
+  const updateDragHover = () => {
+    if (!dragPointerType) return;
+
+    imageCards.forEach((card) => {
+      const rect = card.getBoundingClientRect();
+      const isHovering =
+        dragPointerX >= rect.left &&
+        dragPointerX <= rect.right &&
+        dragPointerY >= rect.top &&
+        dragPointerY <= rect.bottom;
+
+      card.classList.toggle("drag-over", isHovering);
+    });
+  };
+
+  const runAutoScroll = () => {
+    if (!draggedBox && !draggedLabel) {
+      stopAutoScroll();
+      return;
+    }
+
+    const edgeSize = 110;
+    let scrollAmount = 0;
+
+    if (dragPointerY < edgeSize) {
+      scrollAmount = -Math.ceil((edgeSize - dragPointerY) / 7);
+    } else if (dragPointerY > window.innerHeight - edgeSize) {
+      scrollAmount = Math.ceil((dragPointerY - (window.innerHeight - edgeSize)) / 7);
+    }
+
+    if (scrollAmount !== 0) {
+      window.scrollBy({ top: scrollAmount, behavior: "auto" });
+      updateDragHover();
+    }
+
+    autoScrollFrame = requestAnimationFrame(runAutoScroll);
+  };
+
+  const startAutoScroll = (e) => {
+    dragPointerX = e.clientX;
+    dragPointerY = e.clientY;
+    dragPointerType = e.pointerType;
+
+    if (dragPointerType === "touch" || dragPointerType === "pen") {
+      if (!autoScrollFrame) {
+        autoScrollFrame = requestAnimationFrame(runAutoScroll);
+      }
+    }
+  };
 
   nameBoxes.forEach((box) => {
     box.addEventListener("pointerdown", (e) => {
@@ -346,13 +414,30 @@ function initializeGallery() {
       box.style.left = `${rect.left}px`;
       box.style.top = `${rect.top}px`;
       box.classList.add("dragging");
+      box.setPointerCapture?.(e.pointerId);
+      nameDragStartX = e.clientX;
+      nameDragStartY = e.clientY;
+      nameDidMove = false;
+      startAutoScroll(e);
 
       e.preventDefault();
     });
   });
 
   document.addEventListener("pointermove", (e) => {
+    if (draggedBox || draggedLabel) {
+      startAutoScroll(e);
+      if (e.cancelable) {
+        e.preventDefault();
+      }
+    }
+
     if (draggedLabel) {
+      if (
+        Math.hypot(e.clientX - labelDragStartX, e.clientY - labelDragStartY) > 8
+      ) {
+        labelDidMove = true;
+      }
       draggedLabel.style.left = `${e.clientX - offsetX}px`;
       draggedLabel.style.top = `${e.clientY - offsetY}px`;
 
@@ -370,6 +455,12 @@ function initializeGallery() {
     }
 
     if (!isPointerDragging || !draggedBox) return;
+
+    if (
+      Math.hypot(e.clientX - nameDragStartX, e.clientY - nameDragStartY) > 8
+    ) {
+      nameDidMove = true;
+    }
 
     draggedBox.style.left = `${e.clientX - offsetX}px`;
     draggedBox.style.top = `${e.clientY - offsetY}px`;
@@ -391,6 +482,9 @@ function initializeGallery() {
   });
 
   document.addEventListener("pointerup", (e) => {
+    stopAutoScroll();
+    dragPointerType = "";
+
     if (draggedLabel) {
       let droppedCard = null;
 
@@ -408,7 +502,19 @@ function initializeGallery() {
         }
       });
 
-      if (droppedCard) {
+      if (!labelDidMove) {
+        const movedName = draggedLabel.textContent;
+        clearCardAssignment(draggedLabelCard);
+        refreshNameUsage();
+        refreshScore();
+        selectedName = movedName;
+        document.querySelectorAll(".name-box").forEach((box) => {
+          box.classList.toggle(
+            "selected-name",
+            box.textContent === selectedName && !box.classList.contains("used"),
+          );
+        });
+      } else if (droppedCard) {
         applyDroppedName(droppedCard, draggedLabel.textContent, draggedLabelCard?.dataset.cardId);
       }
 
@@ -419,6 +525,7 @@ function initializeGallery() {
       draggedLabel = null;
       draggedLabelCard = null;
       draggedLabelSource = null;
+      labelDidMove = false;
       return;
     }
 
@@ -444,6 +551,19 @@ function initializeGallery() {
         applyDroppedName(card, draggedBox.textContent);
       } else {
         card.classList.remove("drag-over");
+
+        if (
+          (e.pointerType === "touch" || e.pointerType === "pen") &&
+          !nameDidMove
+        ) {
+          selectedName = draggedBox.textContent;
+          document.querySelectorAll(".name-box").forEach((box) => {
+            box.classList.toggle(
+              "selected-name",
+              box.textContent === selectedName && !box.classList.contains("used"),
+            );
+          });
+        }
       }
     });
 
@@ -453,6 +573,31 @@ function initializeGallery() {
     draggedBox.classList.remove("dragging");
     isPointerDragging = false;
     draggedBox = null;
+    nameDidMove = false;
+  });
+
+  document.addEventListener("pointercancel", () => {
+    stopAutoScroll();
+    dragPointerType = "";
+
+    if (draggedLabelSource) {
+      draggedLabelSource.style.visibility = "";
+    }
+    draggedLabel?.remove();
+    draggedLabel = null;
+    draggedLabelCard = null;
+    draggedLabelSource = null;
+
+    if (draggedBox) {
+      draggedBox.style.left = "";
+      draggedBox.style.top = "";
+      draggedBox.style.width = "";
+      draggedBox.classList.remove("dragging");
+    }
+    draggedBox = null;
+    isPointerDragging = false;
+
+    imageCards.forEach((card) => card.classList.remove("drag-over"));
   });
 
   nameBoxes.forEach((box) => {
@@ -505,10 +650,14 @@ function initializeGallery() {
       draggedLabelSource = label;
       offsetX = ghost.offsetWidth / 2;
       offsetY = ghost.offsetHeight / 2;
+      labelDragStartX = e.clientX;
+      labelDragStartY = e.clientY;
+      labelDidMove = false;
       ghost.style.left = `${e.clientX - offsetX}px`;
       ghost.style.top = `${e.clientY - offsetY}px`;
       label.style.visibility = "hidden";
       label.setPointerCapture?.(e.pointerId);
+      startAutoScroll(e);
 
       e.preventDefault();
       e.stopPropagation();
@@ -549,6 +698,21 @@ function initializeGallery() {
       if (e.target === card) {
         card.classList.remove("drag-over");
       }
+    });
+
+    card.addEventListener("click", (e) => {
+      if (e.target.closest(".card-label")) {
+        return;
+      }
+      if (!selectedName || gameOver) {
+        return;
+      }
+
+      applyDroppedName(card, selectedName);
+      selectedName = null;
+      document.querySelectorAll(".name-box").forEach((box) => {
+        box.classList.remove("selected-name");
+      });
     });
 
     card.addEventListener("drop", (e) => {

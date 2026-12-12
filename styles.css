@@ -88,6 +88,8 @@ body {
   background: var(--gi-color-body-bg);
   font-family: var(--gi-font-body);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  touch-action: pan-x pan-y;
 }
 
 main {
@@ -107,7 +109,7 @@ main {
   margin: 0;
   box-sizing: border-box;
   gap: var(--gi-space-section-gap);
-  overflow: hidden;
+  overflow: visible;
 }
 
 .score-board {
@@ -272,12 +274,21 @@ main {
   transform: translateY(-1px);
 }
 
+.tap-instruction {
+  display: none;
+  color: #fff8d8;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
 .draggable-names {
   display: flex;
   gap: var(--gi-space-name-gap);
   flex-wrap: wrap;
   justify-content: center;
   width: 100%;
+  padding-top: clamp(90px, 12vw, 120px);
   z-index: 3;
 }
 
@@ -295,6 +306,8 @@ main {
   text-transform: uppercase;
   user-select: none;
   cursor: grab;
+  touch-action: none;
+  -webkit-user-drag: none;
   transition:
     transform var(--gi-duration-fast) var(--gi-ease-standard),
     box-shadow var(--gi-duration-fast) var(--gi-ease-standard),
@@ -314,6 +327,14 @@ main {
   opacity: 0.45;
   cursor: not-allowed;
   filter: saturate(0.7);
+}
+
+.name-box.selected-name {
+  box-shadow:
+    0 0 0 4px #fff8d8,
+    0 0 0 7px #a33a2b,
+    var(--gi-shadow-name);
+  transform: scale(1.05);
 }
 
 .name-box.dragging {
@@ -424,6 +445,7 @@ main {
   pointer-events: auto;
   cursor: grab;
   user-select: none;
+  touch-action: none;
 }
 
 .image-card.has-label .card-label {
@@ -461,6 +483,19 @@ main {
 }
 
 @media (max-width: 768px) {
+  .tap-instruction {
+    display: block;
+  }
+
+  .draggable-names {
+    position: sticky;
+    top: 8px;
+    z-index: 2500;
+    padding: clamp(90px, 20vw, 110px) 10px 10px;
+    border-radius: 18px;
+    background: rgba(7, 8, 8, 0.82);
+  }
+
   .image-gallery {
     flex-direction: row;
     gap: var(--gi-space-gallery-gap-mobile);
