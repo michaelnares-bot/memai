@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Bangers&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Rye&amp;display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
@@ -28,15 +28,24 @@
           <button class="group-button" type="button" data-group="Cowboys">
             Cowboys
           </button>
+          <button class="group-button" type="button" data-group="Aliens">
+            Aliens
+          </button>
         </div>
         <div class="score-board" aria-live="polite" aria-label="Character match score">
+          <button class="category-menu-button" type="button" aria-haspopup="true" aria-expanded="false">
+            <span id="current-category">Category</span>
+          </button>
           <span class="score-label">Score</span>
           <span class="score-value"><span id="score-correct">0</span>/<span id="score-total">0</span></span>
           <span class="lives-label">Lives</span>
           <span class="lives-value" id="lives-value" aria-label="3 lives">3</span>
         </div>
+        <div class="category-menu" role="menu" hidden></div>
         <div class="success-message" role="status" aria-live="polite" hidden>
-          <span class="success-message-text"></span>
+          <h2 id="congratulations-title">Congratulations</h2>
+          <div class="result-score" id="congratulations-score">SCORE: 0/0</div>
+          <div class="success-message-text"></div>
           <div class="result-actions">
             <button class="retry-button" type="button">Try Again</button>
             <button class="choose-category-button" type="button">Choose a Category</button>
@@ -44,6 +53,7 @@
         </div>
         <div class="game-over" role="dialog" aria-modal="true" aria-labelledby="game-over-title" hidden>
           <h2 id="game-over-title">Game Over</h2>
+          <div class="result-score" id="game-over-score">SCORE: 0/0</div>
           <div class="result-actions">
             <button class="try-again-button" type="button">Try Again</button>
             <button class="choose-category-button" type="button">Choose a Category</button>

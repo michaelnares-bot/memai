@@ -74,6 +74,41 @@
       "Group": "Cowboys",
       "Character": "Howdy Doody",
       "Picture": "HowdyDoody.png"
+    },
+    {
+      "Group": "Aliens",
+      "Character": "Predator",
+      "Picture": "predator.png"
+    },
+    {
+      "Group": "Aliens",
+      "Character": "Yoda",
+      "Picture": "Yoda.png"
+    },
+    {
+      "Group": "Aliens",
+      "Character": "Mork",
+      "Picture": "Mork.png"
+    },
+    {
+      "Group": "Aliens",
+      "Character": "ALF",
+      "Picture": "ALF.png"
+    },
+    {
+      "Group": "Aliens",
+      "Character": "Stitch",
+      "Picture": "stitch.png"
+    },
+    {
+      "Group": "Aliens",
+      "Character": "E.T.",
+      "Picture": "ET.png"
+    },
+    {
+      "Group": "Aliens",
+      "Character": "Worf",
+      "Picture": "worf.png"
     }
   ]
 }

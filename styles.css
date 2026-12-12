@@ -1,10 +1,11 @@
 :root {
+  /* Gilligan's Island category theme */
   --gi-font-body: "DM Sans", sans-serif;
   --gi-font-display: "Bangers", "DM Sans", sans-serif;
 
-  --gi-color-ink: #151515;
-  --gi-color-body-bg: #070808;
-  --gi-color-card-base: #ffffff;
+  --gi-color-ink: #2e6b3f;
+  --gi-color-body-bg: #ffe16f;
+  --gi-color-card-base: #ffe16f;
   --gi-color-name-border: #2f1f10;
   --gi-color-name-text: #2f1b08;
   --gi-color-name-bg: linear-gradient(180deg, #ffe16f, #f8b93f);
@@ -19,8 +20,8 @@
   --gi-color-highlight-correct-border: rgba(76, 175, 80, 0.8);
   --gi-color-highlight-incorrect: rgba(244, 67, 54, 0.8);
   --gi-color-highlight-incorrect-border: rgba(244, 67, 54, 0.8);
-  --gi-color-label-text: #ffda44;
-  --gi-color-label-shadow: #3f2204;
+  --gi-color-label-text: #2e6b3f;
+  --gi-color-label-shadow: #9fca70;
 
   --gi-gallery-background:
     radial-gradient(circle at 50% 88%, rgba(35, 54, 74, 0.7), rgba(7, 8, 8, 0) 38%),
@@ -30,7 +31,7 @@
   --gi-space-section-padding-mobile: 40px 20px 50px;
   --gi-space-section-gap: 44px;
   --gi-space-name-gap: 20px;
-  --gi-space-gallery-gap: clamp(24px, 3vw, 56px);
+  --gi-space-gallery-gap: clamp(28px, 4vw, 70px);
   --gi-space-gallery-gap-mobile: 70px;
   --gi-space-gallery-padding: 20px 20px 10px;
   --gi-space-gallery-padding-mobile-top: 40px;
@@ -52,7 +53,7 @@
   --gi-card-lift-first: -30px;
   --gi-card-lift-second: 36px;
 
-  --gi-label-top: -42px;
+  --gi-label-top: -34px;
   --gi-label-font-size: clamp(17px, 2.2vw, 28px);
   --gi-label-letter-spacing: 0.02em;
   --gi-label-line-height: 0.95;
@@ -71,6 +72,54 @@
 
   --gi-score-font-size: clamp(18px, 2vw, 28px);
   --gi-score-padding: 10px 16px;
+
+  /* Cowboys category theme */
+  --cowboys-font-body: Arial, Helvetica, sans-serif;
+  --cowboys-font-display: "Rye", Georgia, serif;
+  --cowboys-color-ink: #6b3f25;
+  --cowboys-color-body-bg: #ffe16f;
+  --cowboys-color-card-base: #ffe16f;
+  --cowboys-color-name-border: #6b3f25;
+  --cowboys-color-name-text: #6b3f25;
+  --cowboys-color-name-bg: linear-gradient(180deg, #ffe16f, #f8b93f);
+  --cowboys-color-porthole-border: #6b3f25;
+  --cowboys-color-porthole-ring-1: #8b5a38;
+  --cowboys-color-porthole-ring-2: #54311f;
+  --cowboys-color-porthole-outer-ring-1: #6b3f25;
+  --cowboys-color-porthole-outer-ring-2: #54311f;
+  --cowboys-color-spokes: #6b3f25;
+  --cowboys-color-highlight-drag: rgba(107, 63, 37, 0.55);
+  --cowboys-color-highlight-correct: rgba(107, 63, 37, 0.75);
+  --cowboys-color-highlight-correct-border: rgba(107, 63, 37, 0.9);
+  --cowboys-color-highlight-incorrect: rgba(107, 63, 37, 0.45);
+  --cowboys-color-highlight-incorrect-border: rgba(107, 63, 37, 0.75);
+  --cowboys-color-label-text: #6b3f25;
+  --cowboys-color-label-shadow: #f8b93f;
+  --cowboys-gallery-background:
+    radial-gradient(circle at 50% 88%, rgba(248, 185, 63, 0.78), rgba(255, 225, 111, 0) 42%),
+    linear-gradient(to bottom, #ffe16f 18%, #f8d36f 66%, #ffe16f 100%);
+  --cowboys-shadow-name: 0 7px 14px rgba(74, 22, 79, 0.38);
+  --cowboys-shadow-label: -2px 2px 0 var(--cowboys-color-label-shadow), 0 4px 8px rgba(27, 16, 34, 0.62);
+
+  /* Aliens category theme */
+  --aliens-font-body: "Audiowide", "Courier New", monospace;
+  --aliens-font-display: "Audiowide", "Courier New", monospace;
+  --aliens-color-ink: #67ff79;
+  --aliens-color-body-bg: #050806;
+  --aliens-color-card-base: #050806;
+  --aliens-color-name-border: #67ff79;
+  --aliens-color-name-text: #67ff79;
+  --aliens-color-name-bg: linear-gradient(180deg, #101710, #050806);
+  --aliens-color-porthole-border: #67ff79;
+  --aliens-color-porthole-ring-1: #3fcf58;
+  --aliens-color-porthole-ring-2: #174a21;
+  --aliens-color-porthole-outer-ring-1: #67ff79;
+  --aliens-color-porthole-outer-ring-2: #1f5c28;
+  --aliens-color-label-text: #67ff79;
+  --aliens-color-label-shadow: transparent;
+  --aliens-gallery-background:
+    radial-gradient(circle at 50% 88%, rgba(103, 255, 121, 0.15), rgba(5, 8, 6, 0) 42%),
+    linear-gradient(to bottom, #050806 18%, #071109 66%, #050806 100%);
 }
 
 * {
@@ -84,12 +133,86 @@ html {
 body {
   margin: 0;
   padding: 0;
-  color: var(--gi-color-ink);
-  background: var(--gi-color-body-bg);
-  font-family: var(--gi-font-body);
+  color: #ffffff;
+  background: #070808;
+  font-family: Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   touch-action: pan-x pan-y;
+}
+
+body.category-cowboys {
+  --gi-font-body: var(--cowboys-font-body);
+  --gi-font-display: var(--cowboys-font-display);
+  --gi-color-ink: var(--cowboys-color-ink);
+  --gi-color-body-bg: var(--cowboys-color-body-bg);
+  --gi-color-card-base: var(--cowboys-color-card-base);
+  --gi-color-name-border: var(--cowboys-color-name-border);
+  --gi-color-name-text: var(--cowboys-color-name-text);
+  --gi-color-name-bg: var(--cowboys-color-name-bg);
+  --gi-color-porthole-border: var(--cowboys-color-porthole-border);
+  --gi-color-porthole-ring-1: var(--cowboys-color-porthole-ring-1);
+  --gi-color-porthole-ring-2: var(--cowboys-color-porthole-ring-2);
+  --gi-color-porthole-outer-ring-1: var(--cowboys-color-porthole-outer-ring-1);
+  --gi-color-porthole-outer-ring-2: var(--cowboys-color-porthole-outer-ring-2);
+  --gi-color-spokes: var(--cowboys-color-spokes);
+  --gi-color-highlight-drag: var(--cowboys-color-highlight-drag);
+  --gi-color-highlight-correct: var(--cowboys-color-highlight-correct);
+  --gi-color-highlight-correct-border: var(--cowboys-color-highlight-correct-border);
+  --gi-color-highlight-incorrect: var(--cowboys-color-highlight-incorrect);
+  --gi-color-highlight-incorrect-border: var(--cowboys-color-highlight-incorrect-border);
+  --gi-color-label-text: var(--cowboys-color-label-text);
+  --gi-color-label-shadow: var(--cowboys-color-label-shadow);
+  --gi-gallery-background: var(--cowboys-gallery-background);
+  --gi-shadow-name: var(--cowboys-shadow-name);
+  --gi-shadow-label: var(--cowboys-shadow-label);
+  --gi-color-highlight-correct: rgba(76, 175, 80, 0.9);
+  --gi-color-highlight-correct-border: rgba(76, 175, 80, 1);
+  --gi-color-highlight-incorrect: rgba(244, 67, 54, 0.9);
+  --gi-color-highlight-incorrect-border: rgba(244, 67, 54, 1);
+  font-family: var(--cowboys-font-body);
+}
+
+body.category-gilligans-island {
+  --gi-font-body: "DM Sans", sans-serif;
+  --gi-font-display: "Bangers", "DM Sans", sans-serif;
+  --gi-color-ink: #2e6b3f;
+  --gi-color-body-bg: #ffe16f;
+  --gi-color-card-base: #ffe16f;
+  --gi-color-name-border: #2e6b3f;
+  --gi-color-name-text: #2e6b3f;
+  --gi-color-name-bg: linear-gradient(180deg, #ffe16f, #f8b93f);
+  --gi-color-label-text: #2e6b3f;
+  --gi-color-label-shadow: transparent;
+  --gi-shadow-label: none;
+  --gi-gallery-background:
+    radial-gradient(circle at 50% 88%, rgba(248, 185, 63, 0.7), rgba(255, 225, 111, 0) 42%),
+    linear-gradient(to bottom, #ffe16f 18%, #f8d36f 66%, #ffe16f 100%);
+  font-family: "DM Sans", sans-serif;
+}
+
+body.category-aliens {
+  --gi-font-body: var(--aliens-font-body);
+  --gi-font-display: var(--aliens-font-display);
+  --gi-color-ink: var(--aliens-color-ink);
+  --gi-color-body-bg: var(--aliens-color-body-bg);
+  --gi-color-card-base: var(--aliens-color-card-base);
+  --gi-color-name-border: var(--aliens-color-name-border);
+  --gi-color-name-text: var(--aliens-color-name-text);
+  --gi-color-name-bg: var(--aliens-color-name-bg);
+  --gi-color-porthole-border: var(--aliens-color-porthole-border);
+  --gi-color-porthole-ring-1: var(--aliens-color-porthole-ring-1);
+  --gi-color-porthole-ring-2: var(--aliens-color-porthole-ring-2);
+  --gi-color-porthole-outer-ring-1: var(--aliens-color-porthole-outer-ring-1);
+  --gi-color-porthole-outer-ring-2: var(--aliens-color-porthole-outer-ring-2);
+  --gi-color-label-text: var(--aliens-color-label-text);
+  --gi-color-label-shadow: var(--aliens-color-label-shadow);
+  --gi-gallery-background: var(--aliens-gallery-background);
+  --gi-shadow-name:
+    0 7px 14px rgba(103, 255, 121, 0.16),
+    0 0 12px rgba(103, 255, 121, 0.12);
+  --gi-shadow-label: none;
+  font-family: var(--aliens-font-body);
 }
 
 main {
@@ -130,8 +253,8 @@ main {
 
 .group-selector-label {
   width: 100%;
-  color: var(--gi-color-label-text);
-  font-family: var(--gi-font-display);
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: clamp(20px, 3vw, 28px);
   letter-spacing: var(--gi-label-letter-spacing);
   text-align: center;
@@ -146,7 +269,7 @@ main {
   background: var(--gi-color-name-bg);
   color: var(--gi-color-name-text);
   box-shadow: var(--gi-shadow-name);
-  font-family: var(--gi-font-display);
+  font-family: Arial, Helvetica, sans-serif;
   font-size: clamp(18px, 2vw, 24px);
   letter-spacing: var(--gi-label-letter-spacing);
   text-transform: uppercase;
@@ -159,6 +282,33 @@ main {
     0 0 0 7px #a33a2b,
     var(--gi-shadow-name);
   transform: scale(1.03);
+}
+
+.group-button[data-group="Gilligan's Island"] {
+  border-color: #2f1f10;
+  background: linear-gradient(180deg, #ffe16f, #f8b93f);
+  color: #2e6b3f;
+  font-family: "Bangers", "DM Sans", sans-serif;
+  font-weight: 700;
+  box-shadow: 0 7px 14px rgba(0, 0, 0, 0.42);
+}
+
+.group-button[data-group="Cowboys"] {
+  border-color: #6b3f25;
+  background: linear-gradient(180deg, #ffe16f, #f8b93f);
+  color: #6b3f25;
+  box-shadow: 0 7px 14px rgba(74, 22, 79, 0.42);
+  font-family: "Rye", Georgia, serif;
+  font-weight: 700;
+}
+
+.group-button[data-group="Aliens"] {
+  border-color: #67ff79;
+  background: linear-gradient(180deg, #101710, #050806);
+  color: #67ff79;
+  box-shadow: 0 7px 14px rgba(103, 255, 121, 0.18);
+  font-family: "Audiowide", "Courier New", monospace;
+  font-weight: 800;
 }
 
 .group-selector-compact {
@@ -192,11 +342,30 @@ main {
   display: none;
 }
 
-body.game-active .score-board,
+.score-board {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
 body.game-active .tap-instruction,
 body.game-active .draggable-names,
 body.game-active .image-gallery {
   display: flex;
+}
+
+body.game-active .score-board {
+  display: grid;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+body:not(.game-active) .score-board {
+  display: none !important;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 
 body.game-active .group-selector {
@@ -208,8 +377,12 @@ body.game-active .group-selector {
   top: 18px;
   right: 18px;
   z-index: 3000;
-  display: flex;
-  align-items: baseline;
+  display: grid;
+  grid-template-columns: auto auto auto auto;
+  grid-template-areas:
+    "score-label score lives-label lives"
+    "category category category category";
+  align-items: center;
   gap: 8px;
   padding: var(--gi-score-padding);
   border: var(--gi-name-border-width) solid var(--gi-color-name-border);
@@ -229,8 +402,97 @@ body.game-active .group-selector {
     box-shadow 220ms ease;
 }
 
+.category-menu-button {
+  grid-area: category;
+  justify-self: stretch;
+  width: 100%;
+  max-width: 180px;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--gi-color-name-text);
+  font-family: var(--gi-font-display);
+  font-size: 15px;
+  letter-spacing: var(--gi-label-letter-spacing);
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.category-menu {
+  position: fixed;
+  top: 104px;
+  right: 18px;
+  z-index: 3100;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 220px;
+  padding: 10px;
+  border: var(--gi-name-border-width) solid var(--gi-color-name-border);
+  border-radius: 16px;
+  background: rgba(7, 8, 8, 0.96);
+  box-shadow: var(--gi-shadow-name);
+}
+
+.category-menu[hidden] {
+  display: none;
+}
+
+.score-board.compact .category-menu-button {
+  max-width: 120px;
+  font-size: 12px;
+}
+
+body.score-compact .category-menu {
+  top: 82px;
+}
+
+.category-menu-button-item {
+  padding: 10px 12px;
+  border: var(--gi-name-border-width) solid var(--gi-color-name-border);
+  border-radius: var(--gi-name-radius);
+  background: var(--gi-color-name-bg);
+  color: var(--gi-color-name-text);
+  font-family: var(--gi-font-display);
+  font-size: 16px;
+  letter-spacing: var(--gi-label-letter-spacing);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.category-menu-button-item[data-category="Gilligan's Island"] {
+  border-color: #2f1f10;
+  background: linear-gradient(180deg, #ffe16f, #f8b93f);
+  color: #2e6b3f;
+  font-family: "Bangers", "DM Sans", sans-serif;
+  font-weight: 700;
+}
+
+.category-menu-button-item[data-category="Cowboys"] {
+  border-color: #6b3f25;
+  background: linear-gradient(180deg, #ffe16f, #f8b93f);
+  color: #6b3f25;
+  font-family: "Rye", Georgia, serif;
+  font-weight: 700;
+}
+
+.category-menu-button-item[data-category="Aliens"] {
+  border-color: #67ff79;
+  background: linear-gradient(180deg, #101710, #050806);
+  color: #67ff79;
+  font-family: "Audiowide", "Courier New", monospace;
+  font-weight: 800;
+}
+
 .score-board.compact {
-  gap: 5px;
+  grid-template-areas:
+    "score lives"
+    "category category";
+  grid-template-columns: auto auto;
+  column-gap: 5px;
+  row-gap: 4px;
   padding: 7px 10px;
   transform: scale(0.82);
   box-shadow: 0 5px 14px rgba(0, 0, 0, 0.42);
@@ -247,23 +509,27 @@ body.game-active .group-selector {
   font-size: 18px;
 }
 .score-label {
+  grid-area: score-label;
   font-size: var(--gi-name-font-size);
   letter-spacing: var(--gi-label-letter-spacing);
 }
 
 .score-value {
+  grid-area: score;
   font-size: var(--gi-score-font-size);
   letter-spacing: var(--gi-label-letter-spacing);
   line-height: 1;
 }
 
 .lives-label {
+  grid-area: lives-label;
   margin-left: 6px;
   font-size: var(--gi-name-font-size);
   letter-spacing: var(--gi-label-letter-spacing);
 }
 
 .lives-value {
+  grid-area: lives;
   display: inline-grid;
   min-width: 28px;
   height: 28px;
@@ -318,24 +584,14 @@ body.game-active .group-selector {
 
 .success-message {
   position: fixed;
-  left: 50%;
-  bottom: 24px;
-  z-index: 3000;
-  transform: translateX(-50%);
-  max-width: calc(100vw - 40px);
-  padding: 14px 22px;
-  border: var(--gi-name-border-width) solid var(--gi-color-name-border);
-  border-radius: var(--gi-name-radius);
-  background: var(--gi-color-name-bg);
-  color: var(--gi-color-name-text);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
-  font-family: var(--gi-font-display);
-  font-size: clamp(20px, 2.5vw, 34px);
-  letter-spacing: var(--gi-label-letter-spacing);
-  line-height: 1;
+  inset: 0;
+  z-index: 4000;
+  display: grid;
+  place-content: center;
+  gap: 18px;
+  background: rgba(7, 8, 8, 0.82);
   text-align: center;
-  text-transform: uppercase;
-  white-space: normal;
+  color: var(--gi-color-name-text);
 }
 
 .success-message[hidden] {
@@ -344,21 +600,23 @@ body.game-active .group-selector {
 
 .success-message-text {
   display: block;
-  margin-bottom: 14px;
+  margin: 0 auto;
+  max-width: 520px;
+  line-height: 1.25;
 }
 
 .result-actions {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 14px;
 }
 
 .retry-button,
 .choose-category-button,
 .try-again-button {
   min-width: 150px;
-  padding: 11px 16px;
+  padding: 14px 20px;
   border: var(--gi-name-border-width) solid var(--gi-color-name-border);
   border-radius: var(--gi-name-radius);
   background: var(--gi-color-name-bg);
@@ -386,6 +644,7 @@ body.game-active .group-selector {
   display: none;
 }
 
+.success-message h2,
 .game-over h2 {
   margin: 0;
   color: var(--gi-color-label-text);
@@ -395,6 +654,17 @@ body.game-active .group-selector {
   line-height: 0.9;
   text-transform: uppercase;
   text-shadow: var(--gi-shadow-label);
+}
+
+.success-message .result-score,
+.game-over .result-score {
+  color: var(--gi-color-label-text);
+  font-family: var(--gi-font-display);
+  font-size: clamp(24px, 4vw, 42px);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-shadow: none;
 }
 
 .try-again-button {
@@ -497,6 +767,7 @@ body.game-active .group-selector {
   align-items: center;
   flex-wrap: wrap;
   gap: var(--gi-space-gallery-gap);
+  row-gap: clamp(58px, 6vw, 90px);
   width: 100%;
   max-width: 1080px;
   position: relative;
@@ -586,7 +857,7 @@ body.game-active .group-selector {
   line-height: var(--gi-label-line-height);
   text-align: center;
   text-transform: uppercase;
-  text-shadow: var(--gi-shadow-label);
+  text-shadow: none;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -609,7 +880,7 @@ body.game-active .group-selector {
   cursor: grabbing;
   pointer-events: none;
   opacity: 0.95;
-  text-shadow: var(--gi-shadow-label);
+  text-shadow: none;
 }
 
 .dragging-name-ghost {
@@ -680,7 +951,7 @@ body.game-active .group-selector {
     justify-items: center;
     align-items: center;
     column-gap: 20px;
-    row-gap: 70px;
+    row-gap: 90px;
     width: 100%;
     max-width: 620px;
     padding: 24px 12px 50px;
@@ -702,6 +973,7 @@ body.game-active .group-selector {
   .image-gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 12px;
+    row-gap: 82px;
   }
 
   .image-card {

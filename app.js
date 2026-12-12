@@ -88,6 +88,10 @@ function refreshScore() {
   if (successMessage) {
     const isComplete = cards.length > 0 && correctCount === cards.length;
     const groupName = document.body.dataset.groupName || "Gilligan's Island";
+    const congratulationsScore = document.querySelector("#congratulations-score");
+    if (congratulationsScore) {
+      congratulationsScore.textContent = `SCORE: ${correctCount}/${cards.length}`;
+    }
     const successText = successMessage.querySelector(".success-message-text");
     if (successText) {
       successText.textContent = `You got all of the people in ${groupName} correct`;
@@ -125,6 +129,12 @@ function loseLife(card, draggedName) {
     gameOver = true;
     const gameOverMessage = document.querySelector(".game-over");
     if (gameOverMessage) {
+      const correctValue = document.querySelector("#score-correct");
+      const totalValue = document.querySelector("#score-total");
+      const gameOverScore = document.querySelector("#game-over-score");
+      if (gameOverScore) {
+        gameOverScore.textContent = `SCORE: ${correctValue?.textContent || "0"}/${totalValue?.textContent || "0"}`;
+      }
       gameOverMessage.hidden = false;
     }
   }
@@ -786,10 +796,20 @@ async function initializeWebsite() {
 
   const startGroupGame = async (groupName) => {
     document.body.dataset.groupName = groupName;
+    document.body.classList.toggle(
+      "category-gilligans-island",
+      groupName === "Gilligan's Island",
+    );
+    document.body.classList.toggle("category-cowboys", groupName === "Cowboys");
+    document.body.classList.toggle("category-aliens", groupName === "Aliens");
     lives = 3;
     gameOver = false;
     document.body.classList.add("game-active");
     document.querySelector(".group-selector")?.classList.add("group-selector-compact");
+    const currentCategory = document.querySelector("#current-category");
+    if (currentCategory) {
+      currentCategory.textContent = groupName;
+    }
 
     const livesValue = document.querySelector("#lives-value");
     if (livesValue) {
@@ -843,6 +863,7 @@ async function initializeWebsite() {
   document.querySelectorAll(".choose-category-button").forEach((button) => {
     button.addEventListener("click", () => {
       document.body.classList.remove("game-active");
+      document.body.classList.remove("category-gilligans-island", "category-cowboys", "category-aliens");
       document.querySelector(".group-selector")?.classList.remove("group-selector-compact");
       document.querySelector(".success-message")?.setAttribute("hidden", "");
       document.querySelector(".game-over")?.setAttribute("hidden", "");
@@ -854,6 +875,70 @@ async function initializeWebsite() {
       document.querySelectorAll(".group-button").forEach((item) => item.classList.remove("active"));
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
+  });
+
+  const categoryMenuButton = document.querySelector(".category-menu-button");
+  const categoryMenu = document.querySelector(".category-menu");
+
+  const closeCategoryMenu = () => {
+    if (!categoryMenu || !categoryMenuButton) return;
+    categoryMenu.hidden = true;
+    categoryMenuButton.setAttribute("aria-expanded", "false");
+  };
+
+  const openCategoryMenu = async () => {
+    if (!categoryMenu || !categoryMenuButton) return;
+
+    const payload = await loadCharacterPayload();
+    const categories = [
+      ...new Set(
+        payload.characters
+          .map((item) => item.Group)
+          .filter((groupName) => typeof groupName === "string"),
+      ),
+    ];
+
+    categoryMenu.textContent = "";
+    categories.forEach((category) => {
+      const item = document.createElement("button");
+      item.className = "category-menu-button-item";
+      item.type = "button";
+      item.setAttribute("role", "menuitem");
+      item.textContent = category;
+      item.dataset.category = category;
+      item.addEventListener("click", () => {
+        closeCategoryMenu();
+        startGroupGame(category).catch((error) => {
+          gallerySection.textContent = error.message;
+        });
+      });
+      categoryMenu.append(item);
+    });
+
+    categoryMenu.hidden = false;
+    categoryMenuButton.setAttribute("aria-expanded", "true");
+  };
+
+  categoryMenuButton?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    if (categoryMenu?.hidden) {
+      openCategoryMenu().catch((error) => {
+        gallerySection.textContent = error.message;
+      });
+    } else {
+      closeCategoryMenu();
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (
+      categoryMenu &&
+      !categoryMenu.hidden &&
+      !categoryMenu.contains(event.target) &&
+      !categoryMenuButton?.contains(event.target)
+    ) {
+      closeCategoryMenu();
+    }
   });
 
   const scoreBoard = document.querySelector(".score-board");
