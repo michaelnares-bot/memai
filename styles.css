@@ -484,32 +484,58 @@ main {
 
 @media (max-width: 768px) {
   .tap-instruction {
+    position: relative;
     display: block;
+    width: 100%;
+    margin-top: 82px;
+    margin-bottom: -24px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: rgba(7, 8, 8, 0.88);
+    z-index: 2400;
   }
 
   .draggable-names {
     position: sticky;
     top: 8px;
     z-index: 2500;
-    padding: clamp(90px, 20vw, 110px) 10px 10px;
+    padding: 10px;
     border-radius: 18px;
     background: rgba(7, 8, 8, 0.82);
   }
 
   .image-gallery {
-    flex-direction: row;
-    gap: var(--gi-space-gallery-gap-mobile);
-    padding-top: var(--gi-space-gallery-padding-mobile-top);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: center;
+    align-items: center;
+    column-gap: 20px;
+    row-gap: 70px;
+    width: 100%;
+    max-width: 620px;
+    padding: 24px 12px 50px;
   }
 
   .image-card {
     transform: translateY(0);
-    width: var(--gi-card-width-mobile);
-    min-width: var(--gi-card-width-mobile);
-    max-width: var(--gi-card-width-mobile);
+    width: clamp(150px, 38vw, 260px);
+    min-width: 150px;
+    max-width: 260px;
   }
 
   .gallery-section {
     padding: var(--gi-space-section-padding-mobile);
+  }
+}
+
+@media (max-width: 360px) {
+  .image-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+  }
+
+  .image-card {
+    width: min(150px, calc((100vw - 36px) / 2));
+    min-width: 0;
   }
 }
