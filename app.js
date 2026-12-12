@@ -782,26 +782,46 @@ async function initializeWebsite() {
     throw new Error("Could not find gallery section");
   }
 
-  const groupName = "Gilligan's Island";
-  document.body.dataset.groupName = groupName;
-  lives = 3;
-  gameOver = false;
-  const livesValue = document.querySelector("#lives-value");
-  if (livesValue) {
-    livesValue.textContent = "3";
-  }
-  document.querySelector(".game-over")?.setAttribute("hidden", "");
-  document.querySelector(".success-message")?.setAttribute("hidden", "");
+  const startGroupGame = async (groupName) => {
+    document.body.dataset.groupName = groupName;
+    lives = 3;
+    gameOver = false;
 
-  const characters = await loadGroupCharacters(groupName);
-  renderGallery(characters);
-  initializeGallery();
-  refreshScore();
+    const livesValue = document.querySelector("#lives-value");
+    if (livesValue) {
+      livesValue.textContent = "3";
+      livesValue.setAttribute("aria-label", "3 lives");
+    }
+    document.querySelector(".game-over")?.setAttribute("hidden", "");
+    document.querySelector(".success-message")?.setAttribute("hidden", "");
+
+    document.querySelectorAll(".group-button").forEach((button) => {
+      button.classList.toggle("active", button.dataset.group === groupName);
+    });
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    const characters = await loadGroupCharacters(groupName);
+    renderGallery(characters);
+    initializeGallery();
+    refreshScore();
+  };
+
+  document.querySelectorAll(".group-button").forEach((button) => {
+    button.addEventListener("click", () => {
+      startGroupGame(button.dataset.group).catch((error) => {
+        gallerySection.textContent = error.message;
+        throw error;
+      });
+    });
+  });
 
   const tryAgainButton = document.querySelector(".try-again-button");
   tryAgainButton?.addEventListener("click", () => {
     window.location.reload();
   });
+
+  await startGroupGame("Gilligan's Island");
 
   const scoreBoard = document.querySelector(".score-board");
   const updateCompactScore = () => {
