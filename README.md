@@ -3,6 +3,12 @@
 A responsive JavaScript website for capturing ideas, connecting patterns, and
 remembering what matters.
 
+## Gameplay
+
+Choose a category, then match each name to the right image before you run out
+of lives. A timer appears when a round starts and counts up from `0:00` until
+you either win or lose. Winning shows your final score and completion time.
+
 ## Development
 
 The site uses browser-native HTML, CSS, and JavaScript with no runtime

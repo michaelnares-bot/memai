@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Bangers&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Rye&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Bangers&amp;family=Chewy&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Rye&amp;display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
@@ -31,6 +31,15 @@
           <button class="group-button" type="button" data-group="Aliens">
             Aliens
           </button>
+          <button class="group-button" type="button" data-group="Kids!">
+            Kids!
+          </button>
+          <button class="group-button" type="button" data-group="Youtubers">
+            Youtubers
+          </button>
+          <button class="group-button" type="button" data-group="Mascots">
+            Mascots
+          </button>
         </div>
         <div class="score-board" aria-live="polite" aria-label="Character match score">
           <button class="category-menu-button" type="button" aria-haspopup="true" aria-expanded="false">
@@ -40,6 +49,8 @@
           <span class="score-value"><span id="score-correct">0</span>/<span id="score-total">0</span></span>
           <span class="lives-label">Lives</span>
           <span class="lives-value" id="lives-value" aria-label="3 lives">3</span>
+          <span class="timer-label">Time</span>
+          <span class="timer-value" id="timer-value" aria-label="Elapsed time 0:00">0:00</span>
         </div>
         <div class="category-menu" role="menu" hidden></div>
         <div class="success-message" role="status" aria-live="polite" hidden>

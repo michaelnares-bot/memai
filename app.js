@@ -35,6 +35,53 @@ function shuffle(items) {
 
 let lives = 3;
 let gameOver = false;
+let elapsedSeconds = 0;
+let timerIntervalId = null;
+let gameStartTimestamp = null;
+
+function formatElapsedTime(totalSeconds) {
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return `${minutes}:${String(seconds).padStart(2, "0")}`;
+}
+
+function updateTimerDisplay() {
+  const timerValue = document.querySelector("#timer-value");
+  if (!timerValue) {
+    return;
+  }
+
+  const formattedTime = formatElapsedTime(elapsedSeconds);
+  timerValue.textContent = formattedTime;
+  timerValue.setAttribute("aria-label", `Elapsed time ${formattedTime}`);
+}
+
+function updateElapsedSecondsFromClock() {
+  if (typeof gameStartTimestamp !== "number") {
+    return;
+  }
+  elapsedSeconds = Math.floor((Date.now() - gameStartTimestamp) / 1000);
+}
+
+function stopGameTimer() {
+  updateElapsedSecondsFromClock();
+  if (timerIntervalId !== null) {
+    clearInterval(timerIntervalId);
+    timerIntervalId = null;
+  }
+  updateTimerDisplay();
+}
+
+function startGameTimer() {
+  stopGameTimer();
+  gameStartTimestamp = Date.now();
+  elapsedSeconds = 0;
+  updateTimerDisplay();
+  timerIntervalId = setInterval(() => {
+    updateElapsedSecondsFromClock();
+    updateTimerDisplay();
+  }, 1000);
+}
 
 function clearCardAssignment(card) {
   const label = card.querySelector(".card-label");
@@ -88,13 +135,17 @@ function refreshScore() {
   if (successMessage) {
     const isComplete = cards.length > 0 && correctCount === cards.length;
     const groupName = document.body.dataset.groupName || "Gilligan's Island";
+    const elapsedTime = formatElapsedTime(elapsedSeconds);
     const congratulationsScore = document.querySelector("#congratulations-score");
     if (congratulationsScore) {
-      congratulationsScore.textContent = `SCORE: ${correctCount}/${cards.length}`;
+      congratulationsScore.textContent = `SCORE: ${correctCount}/${cards.length} • TIME: ${elapsedTime}`;
     }
     const successText = successMessage.querySelector(".success-message-text");
     if (successText) {
-      successText.textContent = `You got all of the people in ${groupName} correct`;
+      successText.textContent = `You got all of the people in ${groupName} correct and finished in ${elapsedTime}`;
+    }
+    if (isComplete) {
+      stopGameTimer();
     }
     successMessage.hidden = !isComplete;
   }
@@ -127,6 +178,7 @@ function loseLife(card, draggedName) {
 
   if (lives === 0) {
     gameOver = true;
+    stopGameTimer();
     const gameOverMessage = document.querySelector(".game-over");
     if (gameOverMessage) {
       const correctValue = document.querySelector("#score-correct");
@@ -802,8 +854,14 @@ async function initializeWebsite() {
     );
     document.body.classList.toggle("category-cowboys", groupName === "Cowboys");
     document.body.classList.toggle("category-aliens", groupName === "Aliens");
+    document.body.classList.toggle("category-kids", groupName === "Kids!");
+    document.body.classList.toggle("category-youtubers", groupName === "Youtubers");
+    document.body.classList.toggle("category-mascots", groupName === "Mascots");
+    stopGameTimer();
     lives = 3;
     gameOver = false;
+    elapsedSeconds = 0;
+    updateTimerDisplay();
     document.body.classList.add("game-active");
     document.querySelector(".group-selector")?.classList.add("group-selector-compact");
     const currentCategory = document.querySelector("#current-category");
@@ -829,6 +887,7 @@ async function initializeWebsite() {
     renderGallery(characters);
     initializeGallery();
     refreshScore();
+    startGameTimer();
   };
 
   document.querySelectorAll(".group-button").forEach((button) => {
@@ -862,8 +921,9 @@ async function initializeWebsite() {
 
   document.querySelectorAll(".choose-category-button").forEach((button) => {
     button.addEventListener("click", () => {
+      stopGameTimer();
       document.body.classList.remove("game-active");
-      document.body.classList.remove("category-gilligans-island", "category-cowboys", "category-aliens");
+      document.body.classList.remove("category-gilligans-island", "category-cowboys", "category-aliens", "category-kids", "category-youtubers", "category-mascots");
       document.querySelector(".group-selector")?.classList.remove("group-selector-compact");
       document.querySelector(".success-message")?.setAttribute("hidden", "");
       document.querySelector(".game-over")?.setAttribute("hidden", "");
@@ -872,6 +932,8 @@ async function initializeWebsite() {
       document.body.dataset.groupName = "";
       lives = 3;
       gameOver = false;
+      elapsedSeconds = 0;
+      updateTimerDisplay();
       document.querySelectorAll(".group-button").forEach((item) => item.classList.remove("active"));
       window.scrollTo({ top: 0, behavior: "smooth" });
     });

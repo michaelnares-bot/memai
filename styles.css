@@ -106,13 +106,13 @@
   --aliens-font-display: "Audiowide", "Courier New", monospace;
   --aliens-color-ink: #67ff79;
   --aliens-color-body-bg: #050806;
-  --aliens-color-card-base: #050806;
+  --aliens-color-card-base: #0f2a18;
   --aliens-color-name-border: #67ff79;
   --aliens-color-name-text: #67ff79;
   --aliens-color-name-bg: linear-gradient(180deg, #101710, #050806);
   --aliens-color-porthole-border: #67ff79;
-  --aliens-color-porthole-ring-1: #3fcf58;
-  --aliens-color-porthole-ring-2: #174a21;
+  --aliens-color-porthole-ring-1: #1f5a2c;
+  --aliens-color-porthole-ring-2: #0b2f16;
   --aliens-color-porthole-outer-ring-1: #67ff79;
   --aliens-color-porthole-outer-ring-2: #1f5c28;
   --aliens-color-label-text: #67ff79;
@@ -120,6 +120,90 @@
   --aliens-gallery-background:
     radial-gradient(circle at 50% 88%, rgba(103, 255, 121, 0.15), rgba(5, 8, 6, 0) 42%),
     linear-gradient(to bottom, #050806 18%, #071109 66%, #050806 100%);
+
+  /* Kids category theme */
+  --kids-font-body: "DM Sans", sans-serif;
+  --kids-font-display: "Chewy", "Bangers", "DM Sans", sans-serif;
+  --kids-color-ink: #9c0f39;
+  --kids-color-body-bg: #ffd1e1;
+  --kids-color-card-base: #ffd1e1;
+  --kids-color-name-border: #b31f55;
+  --kids-color-name-text: #6b0f31;
+  --kids-color-name-bg: linear-gradient(180deg, #ffd8ea, #ff8cb4);
+  --kids-color-porthole-border: #b31f55;
+  --kids-color-porthole-ring-1: #e44f86;
+  --kids-color-porthole-ring-2: #7d1339;
+  --kids-color-porthole-outer-ring-1: #ff6ba1;
+  --kids-color-porthole-outer-ring-2: #8f1541;
+  --kids-color-spokes: #e44f86;
+  --kids-color-highlight-drag: rgba(255, 118, 166, 0.7);
+  --kids-color-highlight-correct: rgba(76, 175, 80, 0.9);
+  --kids-color-highlight-correct-border: rgba(76, 175, 80, 1);
+  --kids-color-highlight-incorrect: rgba(210, 26, 78, 0.62);
+  --kids-color-highlight-incorrect-border: rgba(178, 15, 63, 0.92);
+  --kids-color-label-text: #b30046;
+  --kids-color-label-shadow: #ffd6e6;
+  --kids-gallery-background:
+    radial-gradient(circle at 50% 88%, rgba(255, 152, 189, 0.6), rgba(255, 209, 225, 0) 42%),
+    linear-gradient(to bottom, #ffd1e1 18%, #ffb5d1 66%, #ffe1ed 100%);
+  --kids-shadow-name: 0 7px 14px rgba(156, 15, 57, 0.34);
+  --kids-shadow-label: -2px 2px 0 var(--kids-color-label-shadow), 0 4px 8px rgba(107, 15, 49, 0.42);
+
+  /* Youtubers category theme */
+  --youtubers-font-body: "DM Sans", sans-serif;
+  --youtubers-font-display: "Manrope", "DM Sans", sans-serif;
+  --youtubers-color-ink: #ff2b2b;
+  --youtubers-color-body-bg: #0b0b0b;
+  --youtubers-color-card-base: #0b0b0b;
+  --youtubers-color-name-border: #ff2b2b;
+  --youtubers-color-name-text: #fff5f5;
+  --youtubers-color-name-bg: linear-gradient(180deg, #1a1a1a, #080808);
+  --youtubers-color-porthole-border: #ff2b2b;
+  --youtubers-color-porthole-ring-1: #b31a1a;
+  --youtubers-color-porthole-ring-2: #3a0b0b;
+  --youtubers-color-porthole-outer-ring-1: #ff4d4d;
+  --youtubers-color-porthole-outer-ring-2: #661010;
+  --youtubers-color-spokes: #ff2b2b;
+  --youtubers-color-highlight-drag: rgba(255, 43, 43, 0.72);
+  --youtubers-color-highlight-correct: rgba(76, 175, 80, 0.9);
+  --youtubers-color-highlight-correct-border: rgba(76, 175, 80, 1);
+  --youtubers-color-highlight-incorrect: rgba(244, 67, 54, 0.85);
+  --youtubers-color-highlight-incorrect-border: rgba(244, 67, 54, 1);
+  --youtubers-color-label-text: #ff2b2b;
+  --youtubers-color-label-shadow: rgba(0, 0, 0, 0.45);
+  --youtubers-gallery-background:
+    radial-gradient(circle at 50% 88%, rgba(255, 43, 43, 0.2), rgba(11, 11, 11, 0) 42%),
+    linear-gradient(to bottom, #050505 16%, #121212 58%, #000000 100%);
+  --youtubers-shadow-name: 0 7px 14px rgba(0, 0, 0, 0.62);
+  --youtubers-shadow-label: -2px 2px 0 rgba(0, 0, 0, 0.55), 0 4px 8px rgba(0, 0, 0, 0.6);
+
+  /* Mascots category theme */
+  --mascots-font-body: "DM Sans", sans-serif;
+  --mascots-font-display: "Manrope", "DM Sans", sans-serif;
+  --mascots-color-ink: #dce5ef;
+  --mascots-color-body-bg: #071022;
+  --mascots-color-card-base: #071022;
+  --mascots-color-name-border: #8ca3bf;
+  --mascots-color-name-text: #e9f1fb;
+  --mascots-color-name-bg: linear-gradient(180deg, #1a2a45, #0d1629);
+  --mascots-color-porthole-border: #9ab0cb;
+  --mascots-color-porthole-ring-1: #5f7ea0;
+  --mascots-color-porthole-ring-2: #223b59;
+  --mascots-color-porthole-outer-ring-1: #b7c8dc;
+  --mascots-color-porthole-outer-ring-2: #3a5677;
+  --mascots-color-spokes: #8fa9c8;
+  --mascots-color-highlight-drag: rgba(96, 153, 212, 0.72);
+  --mascots-color-highlight-correct: rgba(76, 175, 80, 0.9);
+  --mascots-color-highlight-correct-border: rgba(76, 175, 80, 1);
+  --mascots-color-highlight-incorrect: rgba(244, 67, 54, 0.82);
+  --mascots-color-highlight-incorrect-border: rgba(244, 67, 54, 1);
+  --mascots-color-label-text: #d5e0ec;
+  --mascots-color-label-shadow: rgba(93, 122, 159, 0.62);
+  --mascots-gallery-background:
+    radial-gradient(circle at 50% 88%, rgba(157, 181, 209, 0.25), rgba(10, 18, 30, 0) 42%),
+    linear-gradient(to bottom, #0a1220 18%, #12253f 58%, #050a12 100%);
+  --mascots-shadow-name: 0 7px 14px rgba(0, 0, 0, 0.56);
+  --mascots-shadow-label: -2px 2px 0 rgba(100, 129, 165, 0.6), 0 4px 8px rgba(0, 0, 0, 0.56);
 }
 
 * {
@@ -208,11 +292,99 @@ body.category-aliens {
   --gi-color-label-text: var(--aliens-color-label-text);
   --gi-color-label-shadow: var(--aliens-color-label-shadow);
   --gi-gallery-background: var(--aliens-gallery-background);
+  --gi-shadow-card:
+    inset 0 0 0 var(--gi-card-ring-inset-1) #1f5a2c,
+    inset 0 0 0 var(--gi-card-ring-inset-2) #0b2f16,
+    0 22px 40px rgba(0, 0, 0, 0.56);
   --gi-shadow-name:
     0 7px 14px rgba(103, 255, 121, 0.16),
     0 0 12px rgba(103, 255, 121, 0.12);
   --gi-shadow-label: none;
   font-family: var(--aliens-font-body);
+}
+
+body.category-kids {
+  --gi-font-body: var(--kids-font-body);
+  --gi-font-display: var(--kids-font-display);
+  --gi-color-ink: var(--kids-color-ink);
+  --gi-color-body-bg: var(--kids-color-body-bg);
+  --gi-color-card-base: var(--kids-color-card-base);
+  --gi-color-name-border: var(--kids-color-name-border);
+  --gi-color-name-text: var(--kids-color-name-text);
+  --gi-color-name-bg: var(--kids-color-name-bg);
+  --gi-color-porthole-border: var(--kids-color-porthole-border);
+  --gi-color-porthole-ring-1: var(--kids-color-porthole-ring-1);
+  --gi-color-porthole-ring-2: var(--kids-color-porthole-ring-2);
+  --gi-color-porthole-outer-ring-1: var(--kids-color-porthole-outer-ring-1);
+  --gi-color-porthole-outer-ring-2: var(--kids-color-porthole-outer-ring-2);
+  --gi-color-spokes: var(--kids-color-spokes);
+  --gi-color-highlight-drag: var(--kids-color-highlight-drag);
+  --gi-color-highlight-correct: var(--kids-color-highlight-correct);
+  --gi-color-highlight-correct-border: var(--kids-color-highlight-correct-border);
+  --gi-color-highlight-incorrect: var(--kids-color-highlight-incorrect);
+  --gi-color-highlight-incorrect-border: var(--kids-color-highlight-incorrect-border);
+  --gi-color-label-text: var(--kids-color-label-text);
+  --gi-color-label-shadow: var(--kids-color-label-shadow);
+  --gi-gallery-background: var(--kids-gallery-background);
+  --gi-shadow-name: var(--kids-shadow-name);
+  --gi-shadow-label: var(--kids-shadow-label);
+  font-family: var(--kids-font-body);
+}
+
+body.category-youtubers {
+  --gi-font-body: var(--youtubers-font-body);
+  --gi-font-display: var(--youtubers-font-display);
+  --gi-color-ink: var(--youtubers-color-ink);
+  --gi-color-body-bg: var(--youtubers-color-body-bg);
+  --gi-color-card-base: var(--youtubers-color-card-base);
+  --gi-color-name-border: var(--youtubers-color-name-border);
+  --gi-color-name-text: var(--youtubers-color-name-text);
+  --gi-color-name-bg: var(--youtubers-color-name-bg);
+  --gi-color-porthole-border: var(--youtubers-color-porthole-border);
+  --gi-color-porthole-ring-1: var(--youtubers-color-porthole-ring-1);
+  --gi-color-porthole-ring-2: var(--youtubers-color-porthole-ring-2);
+  --gi-color-porthole-outer-ring-1: var(--youtubers-color-porthole-outer-ring-1);
+  --gi-color-porthole-outer-ring-2: var(--youtubers-color-porthole-outer-ring-2);
+  --gi-color-spokes: var(--youtubers-color-spokes);
+  --gi-color-highlight-drag: var(--youtubers-color-highlight-drag);
+  --gi-color-highlight-correct: var(--youtubers-color-highlight-correct);
+  --gi-color-highlight-correct-border: var(--youtubers-color-highlight-correct-border);
+  --gi-color-highlight-incorrect: var(--youtubers-color-highlight-incorrect);
+  --gi-color-highlight-incorrect-border: var(--youtubers-color-highlight-incorrect-border);
+  --gi-color-label-text: var(--youtubers-color-label-text);
+  --gi-color-label-shadow: var(--youtubers-color-label-shadow);
+  --gi-gallery-background: var(--youtubers-gallery-background);
+  --gi-shadow-name: var(--youtubers-shadow-name);
+  --gi-shadow-label: var(--youtubers-shadow-label);
+  font-family: var(--youtubers-font-body);
+}
+
+body.category-mascots {
+  --gi-font-body: var(--mascots-font-body);
+  --gi-font-display: var(--mascots-font-display);
+  --gi-color-ink: var(--mascots-color-ink);
+  --gi-color-body-bg: var(--mascots-color-body-bg);
+  --gi-color-card-base: var(--mascots-color-card-base);
+  --gi-color-name-border: var(--mascots-color-name-border);
+  --gi-color-name-text: var(--mascots-color-name-text);
+  --gi-color-name-bg: var(--mascots-color-name-bg);
+  --gi-color-porthole-border: var(--mascots-color-porthole-border);
+  --gi-color-porthole-ring-1: var(--mascots-color-porthole-ring-1);
+  --gi-color-porthole-ring-2: var(--mascots-color-porthole-ring-2);
+  --gi-color-porthole-outer-ring-1: var(--mascots-color-porthole-outer-ring-1);
+  --gi-color-porthole-outer-ring-2: var(--mascots-color-porthole-outer-ring-2);
+  --gi-color-spokes: var(--mascots-color-spokes);
+  --gi-color-highlight-drag: var(--mascots-color-highlight-drag);
+  --gi-color-highlight-correct: var(--mascots-color-highlight-correct);
+  --gi-color-highlight-correct-border: var(--mascots-color-highlight-correct-border);
+  --gi-color-highlight-incorrect: var(--mascots-color-highlight-incorrect);
+  --gi-color-highlight-incorrect-border: var(--mascots-color-highlight-incorrect-border);
+  --gi-color-label-text: var(--mascots-color-label-text);
+  --gi-color-label-shadow: var(--mascots-color-label-shadow);
+  --gi-gallery-background: var(--mascots-gallery-background);
+  --gi-shadow-name: var(--mascots-shadow-name);
+  --gi-shadow-label: var(--mascots-shadow-label);
+  font-family: var(--mascots-font-body);
 }
 
 main {
@@ -311,6 +483,33 @@ main {
   font-weight: 800;
 }
 
+.group-button[data-group="Kids!"] {
+  border-color: #b31f55;
+  background: linear-gradient(180deg, #ffd8ea, #ff8cb4);
+  color: #6b0f31;
+  box-shadow: 0 7px 14px rgba(179, 31, 85, 0.28);
+  font-family: "Chewy", "Bangers", "DM Sans", sans-serif;
+  font-weight: 700;
+}
+
+.group-button[data-group="Youtubers"] {
+  border-color: #ff2b2b;
+  background: linear-gradient(180deg, #1a1a1a, #080808);
+  color: #fff5f5;
+  box-shadow: 0 7px 14px rgba(0, 0, 0, 0.62);
+  font-family: "Manrope", "DM Sans", sans-serif;
+  font-weight: 800;
+}
+
+.group-button[data-group="Mascots"] {
+  border-color: #8ea6c4;
+  background: linear-gradient(180deg, #1d2f4d, #0f182b);
+  color: #e9f1fb;
+  box-shadow: 0 7px 14px rgba(0, 0, 0, 0.56);
+  font-family: "Manrope", "DM Sans", sans-serif;
+  font-weight: 800;
+}
+
 .group-selector-compact {
   position: fixed;
   top: 18px;
@@ -378,10 +577,10 @@ body.game-active .group-selector {
   right: 18px;
   z-index: 3000;
   display: grid;
-  grid-template-columns: auto auto auto auto;
+  grid-template-columns: auto auto auto auto auto auto;
   grid-template-areas:
-    "score-label score lives-label lives"
-    "category category category category";
+    "score-label score lives-label lives timer-label timer"
+    "category category category category category category";
   align-items: center;
   gap: 8px;
   padding: var(--gi-score-padding);
@@ -486,11 +685,35 @@ body.score-compact .category-menu {
   font-weight: 800;
 }
 
+.category-menu-button-item[data-category="Kids!"] {
+  border-color: #b31f55;
+  background: linear-gradient(180deg, #ffd8ea, #ff8cb4);
+  color: #6b0f31;
+  font-family: "Chewy", "Bangers", "DM Sans", sans-serif;
+  font-weight: 700;
+}
+
+.category-menu-button-item[data-category="Youtubers"] {
+  border-color: #ff2b2b;
+  background: linear-gradient(180deg, #1a1a1a, #080808);
+  color: #fff5f5;
+  font-family: "Manrope", "DM Sans", sans-serif;
+  font-weight: 800;
+}
+
+.category-menu-button-item[data-category="Mascots"] {
+  border-color: #8ea6c4;
+  background: linear-gradient(180deg, #1d2f4d, #0f182b);
+  color: #e9f1fb;
+  font-family: "Manrope", "DM Sans", sans-serif;
+  font-weight: 800;
+}
+
 .score-board.compact {
   grid-template-areas:
-    "score lives"
-    "category category";
-  grid-template-columns: auto auto;
+    "score lives timer"
+    "category category category";
+  grid-template-columns: auto auto auto;
   column-gap: 5px;
   row-gap: 4px;
   padding: 7px 10px;
@@ -499,7 +722,8 @@ body.score-compact .category-menu {
 }
 
 .score-board.compact .score-label,
-.score-board.compact .lives-label {
+.score-board.compact .lives-label,
+.score-board.compact .timer-label {
   display: none;
 }
 
@@ -540,6 +764,20 @@ body.score-compact .category-menu {
   font-size: var(--gi-score-font-size);
   line-height: 1;
   letter-spacing: 0;
+}
+
+.timer-label {
+  grid-area: timer-label;
+  margin-left: 6px;
+  font-size: var(--gi-name-font-size);
+  letter-spacing: var(--gi-label-letter-spacing);
+}
+
+.timer-value {
+  grid-area: timer;
+  font-size: var(--gi-score-font-size);
+  letter-spacing: var(--gi-label-letter-spacing);
+  line-height: 1;
 }
 
 .score-board.losing-life {
@@ -702,7 +940,7 @@ body.score-compact .category-menu {
   flex-wrap: wrap;
   justify-content: center;
   width: 100%;
-  padding-top: clamp(90px, 12vw, 120px);
+  padding-top: clamp(150px, 18vw, 190px);
   z-index: 3;
 }
 
