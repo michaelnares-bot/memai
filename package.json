@@ -8,5 +8,8 @@
     "sync:characters": "node scripts/sync-characters-data.mjs",
     "build": "npm run sync:characters && node scripts/build.mjs",
     "test": "node --test"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
   }
 }

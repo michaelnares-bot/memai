@@ -1,29 +1,3 @@
-function remainingCharacters(value, limit = 180) {
-  return Math.max(0, limit - value.length);
-}
-
-function createMemoryMarkup(text) {
-  const article = document.createElement("article");
-  article.className = "idea-card new-card";
-
-  const tag = document.createElement("span");
-  tag.className = "tag tag-purple";
-  tag.textContent = "NEW IDEA";
-
-  const heading = document.createElement("h3");
-  heading.textContent = text;
-
-  const footer = document.createElement("footer");
-  const timestamp = document.createElement("span");
-  timestamp.textContent = "Just now";
-  const arrow = document.createElement("span");
-  arrow.textContent = "↗";
-  footer.append(timestamp, arrow);
-
-  article.append(tag, heading, footer);
-  return article;
-}
-
 function shuffle(items) {
   const shuffled = [...items];
   for (let i = shuffled.length - 1; i > 0; i -= 1) {
@@ -38,6 +12,7 @@ let gameOver = false;
 let elapsedSeconds = 0;
 let timerIntervalId = null;
 let gameStartTimestamp = null;
+let gameGeneration = 0;
 
 function formatElapsedTime(totalSeconds) {
   const minutes = Math.floor(totalSeconds / 60);
@@ -847,6 +822,7 @@ async function initializeWebsite() {
   }
 
   const startGroupGame = async (groupName) => {
+    const generation = ++gameGeneration;
     document.body.dataset.groupName = groupName;
     document.body.classList.toggle(
       "category-gilligans-island",
@@ -883,7 +859,10 @@ async function initializeWebsite() {
 
     window.scrollTo({ top: 0, behavior: "smooth" });
 
-    const characters = await loadGroupCharacters(groupName);
+        const characters = await loadGroupCharacters(groupName);
+    if (generation !== gameGeneration) {
+      return;
+    }
     renderGallery(characters);
     initializeGallery();
     refreshScore();
@@ -923,6 +902,7 @@ async function initializeWebsite() {
     button.addEventListener("click", () => {
       stopGameTimer();
       document.body.classList.remove("game-active");
+      gameGeneration += 1;
       document.body.classList.remove("category-gilligans-island", "category-cowboys", "category-aliens", "category-kids", "category-youtubers", "category-mascots");
       document.querySelector(".group-selector")?.classList.remove("group-selector-compact");
       document.querySelector(".success-message")?.setAttribute("hidden", "");
@@ -1016,11 +996,6 @@ async function initializeWebsite() {
   window.addEventListener("scroll", updateCompactScore, { passive: true });
   window.addEventListener("resize", updateCompactScore);
 }
-
-window.memaiUtils = {
-  remainingCharacters,
-  createMemoryMarkup,
-};
 
 if (typeof document !== "undefined") {
   initializeWebsite().catch((error) => {

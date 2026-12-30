@@ -180,30 +180,30 @@
   /* Mascots category theme */
   --mascots-font-body: "DM Sans", sans-serif;
   --mascots-font-display: "Manrope", "DM Sans", sans-serif;
-  --mascots-color-ink: #dce5ef;
-  --mascots-color-body-bg: #071022;
-  --mascots-color-card-base: #071022;
-  --mascots-color-name-border: #8ca3bf;
-  --mascots-color-name-text: #e9f1fb;
-  --mascots-color-name-bg: linear-gradient(180deg, #1a2a45, #0d1629);
-  --mascots-color-porthole-border: #9ab0cb;
-  --mascots-color-porthole-ring-1: #5f7ea0;
-  --mascots-color-porthole-ring-2: #223b59;
-  --mascots-color-porthole-outer-ring-1: #b7c8dc;
-  --mascots-color-porthole-outer-ring-2: #3a5677;
-  --mascots-color-spokes: #8fa9c8;
-  --mascots-color-highlight-drag: rgba(96, 153, 212, 0.72);
+  --mascots-color-ink: #e4dcef;
+    --mascots-color-body-bg: #120722;
+    --mascots-color-card-base: #120722;
+    --mascots-color-name-border: #a38cbf;
+    --mascots-color-name-text: #f1e9fb;
+    --mascots-color-name-bg: linear-gradient(180deg, #2a1a45, #160d29);
+    --mascots-color-porthole-border: #b09acb;
+    --mascots-color-porthole-ring-1: #7e5fa0;
+    --mascots-color-porthole-ring-2: #3b2259;
+    --mascots-color-porthole-outer-ring-1: #c8b7dc;
+    --mascots-color-porthole-outer-ring-2: #563a77;
+    --mascots-color-spokes: #a98fc8;
+    --mascots-color-highlight-drag: rgba(153, 96, 212, 0.72);
   --mascots-color-highlight-correct: rgba(76, 175, 80, 0.9);
   --mascots-color-highlight-correct-border: rgba(76, 175, 80, 1);
   --mascots-color-highlight-incorrect: rgba(244, 67, 54, 0.82);
   --mascots-color-highlight-incorrect-border: rgba(244, 67, 54, 1);
-  --mascots-color-label-text: #d5e0ec;
-  --mascots-color-label-shadow: rgba(93, 122, 159, 0.62);
+    --mascots-color-label-text: #e0d5ec;
+  --mascots-color-label-shadow: rgba(122, 93, 159, 0.62);
   --mascots-gallery-background:
-    radial-gradient(circle at 50% 88%, rgba(157, 181, 209, 0.25), rgba(10, 18, 30, 0) 42%),
-    linear-gradient(to bottom, #0a1220 18%, #12253f 58%, #050a12 100%);
+    radial-gradient(circle at 50% 88%, rgba(181, 157, 209, 0.25), rgba(18, 10, 30, 0) 42%),
+    linear-gradient(to bottom, #120a20 18%, #25123f 58%, #0a0512 100%);
   --mascots-shadow-name: 0 7px 14px rgba(0, 0, 0, 0.56);
-  --mascots-shadow-label: -2px 2px 0 rgba(100, 129, 165, 0.6), 0 4px 8px rgba(0, 0, 0, 0.56);
+  --mascots-shadow-label: -2px 2px 0 rgba(129, 100, 165, 0.6), 0 4px 8px rgba(0, 0, 0, 0.56);
 }
 
 * {
@@ -502,9 +502,9 @@ main {
 }
 
 .group-button[data-group="Mascots"] {
-  border-color: #8ea6c4;
-  background: linear-gradient(180deg, #1d2f4d, #0f182b);
-  color: #e9f1fb;
+  border-color: #a68ec4;
+  background: linear-gradient(180deg, #2f1d4d, #180f2b);
+  color: #f1e9fb;
   box-shadow: 0 7px 14px rgba(0, 0, 0, 0.56);
   font-family: "Manrope", "DM Sans", sans-serif;
   font-weight: 800;
@@ -702,9 +702,9 @@ body.score-compact .category-menu {
 }
 
 .category-menu-button-item[data-category="Mascots"] {
-  border-color: #8ea6c4;
-  background: linear-gradient(180deg, #1d2f4d, #0f182b);
-  color: #e9f1fb;
+  border-color: #a68ec4;
+  background: linear-gradient(180deg, #2f1d4d, #180f2b);
+  color: #f1e9fb;
   font-family: "Manrope", "DM Sans", sans-serif;
   font-weight: 800;
 }
