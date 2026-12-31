@@ -190,7 +190,7 @@ function applyDroppedName(card, draggedName, sourceCardId = null) {
   label.draggable = false;
   card.classList.add("has-label");
   card.classList.remove("correct", "incorrect");
-  card.dataset.assignedName = draggedName;
+  card.dataset.assignedName = draggedName === secretValue ? draggedName : "";
 
   if (draggedName === secretValue) {
     card.classList.add("correct");
