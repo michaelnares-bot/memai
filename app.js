@@ -14,6 +14,99 @@ let timerIntervalId = null;
 let gameStartTimestamp = null;
 let gameGeneration = 0;
 
+const GAME_MODES = ["match", "multiple-choice"];
+const MULTIPLE_CHOICE_MAX_OPTIONS = 10;
+const MULTIPLE_CHOICE_FEEDBACK_MS = 700;
+
+let activeMode = null;
+let mcPool = [];
+let mcQueue = [];
+let mcIndex = 0;
+let mcCorrect = 0;
+let mcLocked = false;
+let mcAdvanceTimeoutId = null;
+
+function isMultipleChoiceMode() {
+  return activeMode === "multiple-choice";
+}
+
+function clearMcAdvanceTimeout() {
+  if (mcAdvanceTimeoutId !== null) {
+    clearTimeout(mcAdvanceTimeoutId);
+    mcAdvanceTimeoutId = null;
+  }
+}
+
+function resetMultipleChoiceState() {
+  clearMcAdvanceTimeout();
+  mcPool = [];
+  mcQueue = [];
+  mcIndex = 0;
+  mcCorrect = 0;
+  mcLocked = false;
+  }
+
+function showModeSelector() {
+  document.querySelector(".mode-selector")?.removeAttribute("hidden");
+}
+
+function hideModeSelector() {
+  document.querySelector(".mode-selector")?.setAttribute("hidden", "");
+}
+
+function showGroupSelector() {
+  document.querySelector(".group-selector")?.removeAttribute("hidden");
+}
+
+function hideGroupSelector() {
+  document.querySelector(".group-selector")?.setAttribute("hidden", "");
+}
+
+function clearPlayArea() {
+  document.querySelector(".draggable-names").textContent = "";
+  document.querySelector(".image-gallery").textContent = "";
+  document.querySelector(".mc-image").style.backgroundImage = "";
+  document.querySelector(".mc-choices").textContent = "";
+}
+
+function showGameOverDialog() {
+  const gameOverMessage = document.querySelector(".game-over");
+  if (!gameOverMessage) {
+    return;
+  }
+
+  const correctValue = document.querySelector("#score-correct");
+  const totalValue = document.querySelector("#score-total");
+  const gameOverScore = document.querySelector("#game-over-score");
+  if (gameOverScore) {
+    gameOverScore.textContent = `SCORE: ${correctValue?.textContent || "0"}/${totalValue?.textContent || "0"}`;
+  }
+  gameOverMessage.hidden = false;
+}
+
+function showSuccessDialog() {
+  const successMessage = document.querySelector(".success-message");
+  if (!successMessage) {
+    return;
+  }
+
+  const correctValue = document.querySelector("#score-correct");
+  const totalValue = document.querySelector("#score-total");
+  const congratulationsScore = document.querySelector("#congratulations-score");
+  if (congratulationsScore) {
+    congratulationsScore.textContent = `SCORE: ${correctValue?.textContent || "0"}/${totalValue?.textContent || "0"}`;
+  }
+
+  const groupName = document.body.dataset.groupName || "Gilligan's Island";
+  const elapsedTime = formatElapsedTime(elapsedSeconds);
+  const successText = successMessage.querySelector(".success-message-text");
+  if (successText) {
+    successText.textContent = `You got all of the people in ${groupName} correct and finished in ${elapsedTime}`;
+  }
+
+  successMessage.hidden = false;
+}
+
 function formatElapsedTime(totalSeconds) {
   const minutes = Math.floor(totalSeconds / 60);
   const seconds = totalSeconds % 60;
@@ -151,19 +244,10 @@ function loseLife(card, draggedName) {
     scoreBoard.classList.add("losing-life");
   }
 
-  if (lives === 0) {
+    if (lives === 0) {
     gameOver = true;
     stopGameTimer();
-    const gameOverMessage = document.querySelector(".game-over");
-    if (gameOverMessage) {
-      const correctValue = document.querySelector("#score-correct");
-      const totalValue = document.querySelector("#score-total");
-      const gameOverScore = document.querySelector("#game-over-score");
-      if (gameOverScore) {
-        gameOverScore.textContent = `SCORE: ${correctValue?.textContent || "0"}/${totalValue?.textContent || "0"}`;
-      }
-      gameOverMessage.hidden = false;
-    }
+    showGameOverDialog();
   }
 }
 
@@ -358,6 +442,123 @@ function renderGallery(characters) {
     card.append(label);
     galleryContainer.append(card);
   });
+}
+
+function buildMultipleChoiceOptions(character, characters) {
+  const distractors = shuffle(
+    characters.filter((item) => item.Character !== character.Character),
+  ).slice(0, MULTIPLE_CHOICE_MAX_OPTIONS - 1);
+
+  return shuffle([character, ...distractors]);
+}
+
+function renderMultipleChoiceRound() {
+  const imageElement = document.querySelector(".mc-image");
+  const choicesContainer = document.querySelector(".mc-choices");
+
+  if (!imageElement || !choicesContainer) {
+    throw new Error("Multiple choice containers are missing from index.html");
+  }
+
+  const character = mcQueue[mcIndex];
+  if (!character) {
+    return;
+  }
+
+  mcLocked = false;
+  imageElement.style.backgroundImage = `url("images/${encodeURIComponent(character.Picture)}")`;
+  imageElement.setAttribute("aria-label", `Character ${mcIndex + 1} of ${mcQueue.length}`);
+
+  choicesContainer.textContent = "";
+  buildMultipleChoiceOptions(character, mcPool).forEach((option) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "mc-choice";
+    button.textContent = option.Character;
+    button.dataset.choice = option.Character;
+    button.addEventListener("click", () => answerMultipleChoice(button));
+    choicesContainer.append(button);
+  });
+}
+
+function finishMultipleChoice() {
+  clearMcAdvanceTimeout();
+  stopGameTimer();
+  mcLocked = true;
+
+  if (mcCorrect === mcQueue.length) {
+    showSuccessDialog();
+  } else {
+    showGameOverDialog();
+  }
+}
+
+function advanceMultipleChoice() {
+  mcIndex += 1;
+  if (mcIndex >= mcQueue.length) {
+    finishMultipleChoice();
+    return;
+  }
+
+  renderMultipleChoiceRound();
+}
+
+function answerMultipleChoice(button) {
+  if (mcLocked || gameOver) {
+    return;
+  }
+
+    mcLocked = true;
+
+  const choicesContainer = document.querySelector(".mc-choices");
+  const correctName = mcQueue[mcIndex].Character;
+  const isCorrect = button.dataset.choice === correctName;
+
+  if (isCorrect) {
+    mcCorrect += 1;
+  }
+
+  choicesContainer.querySelectorAll(".mc-choice").forEach((choice) => {
+    choice.disabled = true;
+    if (choice.dataset.choice === correctName) {
+      choice.classList.add("correct");
+    } else if (choice === button) {
+      choice.classList.add("incorrect");
+    }
+  });
+
+  const correctValue = document.querySelector("#score-correct");
+  const totalValue = document.querySelector("#score-total");
+  const scoreBoard = document.querySelector(".score-board");
+  if (correctValue) {
+    correctValue.textContent = String(mcCorrect);
+  }
+  if (totalValue) {
+    totalValue.textContent = String(mcQueue.length);
+  }
+  if (scoreBoard) {
+    scoreBoard.setAttribute(
+      "aria-label",
+      `Multiple choice score: ${mcCorrect} out of ${mcQueue.length}`,
+    );
+  }
+
+  clearMcAdvanceTimeout();
+  mcAdvanceTimeoutId = setTimeout(() => {
+    mcAdvanceTimeoutId = null;
+    advanceMultipleChoice();
+  }, MULTIPLE_CHOICE_FEEDBACK_MS);
+}
+
+function startMultipleChoiceRound(characters) {
+  resetMultipleChoiceState();
+  mcPool = characters;
+  mcQueue = shuffle(characters);
+  const totalValue = document.querySelector("#score-total");
+  if (totalValue) {
+    totalValue.textContent = String(mcQueue.length);
+  }
+  renderMultipleChoiceRound();
 }
 
 function initializeGallery() {
@@ -821,8 +1022,14 @@ async function initializeWebsite() {
     throw new Error("Could not find gallery section");
   }
 
-  const startGroupGame = async (groupName) => {
+    const startGroupGame = async (groupName, mode = activeMode) => {
+    if (!GAME_MODES.includes(mode)) {
+      throw new Error(`Unknown game mode: ${mode}`);
+    }
+
     const generation = ++gameGeneration;
+    activeMode = mode;
+    document.body.dataset.gameMode = mode;
     document.body.dataset.groupName = groupName;
     document.body.classList.toggle(
       "category-gilligans-island",
@@ -839,6 +1046,8 @@ async function initializeWebsite() {
     elapsedSeconds = 0;
     updateTimerDisplay();
     document.body.classList.add("game-active");
+    hideModeSelector();
+    hideGroupSelector();
     document.querySelector(".group-selector")?.classList.add("group-selector-compact");
     const currentCategory = document.querySelector("#current-category");
     if (currentCategory) {
@@ -859,15 +1068,37 @@ async function initializeWebsite() {
 
     window.scrollTo({ top: 0, behavior: "smooth" });
 
-        const characters = await loadGroupCharacters(groupName);
+    const characters = await loadGroupCharacters(groupName);
     if (generation !== gameGeneration) {
       return;
     }
+
+    if (mode === "multiple-choice") {
+      startMultipleChoiceRound(characters);
+    } else {
+      startGame(characters);
+    }
+  };
+
+  const startGame = (characters) => {
     renderGallery(characters);
     initializeGallery();
     refreshScore();
     startGameTimer();
   };
+
+  document.querySelectorAll(".mode-button").forEach((button) => {
+    button.addEventListener("click", () => {
+      const mode = button.dataset.mode;
+      activeMode = mode;
+      document.body.dataset.gameMode = mode;
+      document.querySelectorAll(".mode-button").forEach((item) => {
+        item.classList.toggle("active", item === button);
+      });
+      showGroupSelector();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
 
   document.querySelectorAll(".group-button").forEach((button) => {
     button.addEventListener("click", () => {
@@ -898,24 +1129,38 @@ async function initializeWebsite() {
     }
   });
 
+  const returnToCategorySelector = () => {
+    stopGameTimer();
+    document.body.classList.remove("game-active");
+    gameGeneration += 1;
+    document.body.classList.remove("category-gilligans-island", "category-cowboys", "category-aliens", "category-kids", "category-youtubers", "category-mascots");
+    document.querySelector(".group-selector")?.classList.remove("group-selector-compact");
+    document.querySelector(".success-message")?.setAttribute("hidden", "");
+    document.querySelector(".game-over")?.setAttribute("hidden", "");
+    clearPlayArea();
+    resetMultipleChoiceState();
+    document.body.dataset.groupName = "";
+    lives = 3;
+    gameOver = false;
+    elapsedSeconds = 0;
+    updateTimerDisplay();
+    document.querySelectorAll(".group-button").forEach((item) => item.classList.remove("active"));
+    showGroupSelector();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   document.querySelectorAll(".choose-category-button").forEach((button) => {
+    button.addEventListener("click", returnToCategorySelector);
+  });
+
+  document.querySelectorAll(".change-mode-button").forEach((button) => {
     button.addEventListener("click", () => {
-      stopGameTimer();
-      document.body.classList.remove("game-active");
-      gameGeneration += 1;
-      document.body.classList.remove("category-gilligans-island", "category-cowboys", "category-aliens", "category-kids", "category-youtubers", "category-mascots");
-      document.querySelector(".group-selector")?.classList.remove("group-selector-compact");
-      document.querySelector(".success-message")?.setAttribute("hidden", "");
-      document.querySelector(".game-over")?.setAttribute("hidden", "");
-      document.querySelector(".draggable-names").textContent = "";
-      document.querySelector(".image-gallery").textContent = "";
-      document.body.dataset.groupName = "";
-      lives = 3;
-      gameOver = false;
-      elapsedSeconds = 0;
-      updateTimerDisplay();
-      document.querySelectorAll(".group-button").forEach((item) => item.classList.remove("active"));
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      returnToCategorySelector();
+      activeMode = null;
+      document.body.dataset.gameMode = "";
+      document.querySelectorAll(".mode-button").forEach((item) => item.classList.remove("active"));
+      hideGroupSelector();
+      showModeSelector();
     });
   });
 
@@ -948,9 +1193,9 @@ async function initializeWebsite() {
       item.setAttribute("role", "menuitem");
       item.textContent = category;
       item.dataset.category = category;
-      item.addEventListener("click", () => {
+            item.addEventListener("click", () => {
         closeCategoryMenu();
-        startGroupGame(category).catch((error) => {
+        startGroupGame(category, activeMode).catch((error) => {
           gallerySection.textContent = error.message;
         });
       });
@@ -992,9 +1237,12 @@ async function initializeWebsite() {
     document.body.classList.toggle("score-compact", shouldCompact);
   };
 
-  updateCompactScore();
+    updateCompactScore();
   window.addEventListener("scroll", updateCompactScore, { passive: true });
   window.addEventListener("resize", updateCompactScore);
+
+  hideGroupSelector();
+  showModeSelector();
 }
 
 if (typeof document !== "undefined") {

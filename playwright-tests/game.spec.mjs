@@ -8,6 +8,7 @@ const cowboys = payload.characters.filter((c) => c.Group === "Cowboys");
 
 async function startCowboys(page) {
   await page.goto("/");
+  await page.click('.mode-button[data-mode="match"]');
   await page.click('.group-button[data-group="Cowboys"]');
   await expect(page.locator(".image-card")).toHaveCount(cowboys.length);
 }

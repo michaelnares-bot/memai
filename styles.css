@@ -407,6 +407,59 @@ main {
   overflow: visible;
 }
 
+.mode-selector {
+  position: relative;
+  z-index: 3100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: min(calc(100vw - 32px), 700px);
+  padding: 14px;
+  border: var(--gi-name-border-width) solid var(--gi-color-name-border);
+  border-radius: 22px;
+  background: rgba(7, 8, 8, 0.92);
+  box-shadow: var(--gi-shadow-name);
+}
+
+.mode-selector[hidden] {
+  display: none;
+}
+
+.mode-selector-label {
+  width: 100%;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(20px, 3vw, 28px);
+  letter-spacing: var(--gi-label-letter-spacing);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.mode-button {
+  min-width: 180px;
+  padding: 12px 18px;
+  border: var(--gi-name-border-width) solid var(--gi-color-name-border);
+  border-radius: var(--gi-name-radius);
+  background: var(--gi-color-name-bg);
+  color: var(--gi-color-name-text);
+  box-shadow: var(--gi-shadow-name);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(18px, 2vw, 24px);
+  letter-spacing: var(--gi-label-letter-spacing);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.mode-button.active {
+  box-shadow:
+    0 0 0 4px #fff8d8,
+    0 0 0 7px #a33a2b,
+    var(--gi-shadow-name);
+  transform: scale(1.03);
+}
+
 .group-selector {
   position: relative;
   z-index: 3100;
@@ -421,6 +474,10 @@ main {
   border-radius: 22px;
   background: rgba(7, 8, 8, 0.92);
   box-shadow: var(--gi-shadow-name);
+}
+
+.group-selector[hidden] {
+  display: none;
 }
 
 .group-selector-label {
@@ -537,7 +594,8 @@ main {
 .score-board,
 .tap-instruction,
 .draggable-names,
-.image-gallery {
+.image-gallery,
+.mc-stage {
   display: none;
 }
 
@@ -551,6 +609,39 @@ body.game-active .tap-instruction,
 body.game-active .draggable-names,
 body.game-active .image-gallery {
   display: flex;
+}
+
+body.game-active[data-game-mode="match"] .tap-instruction,
+body.game-active[data-game-mode="match"] .draggable-names,
+body.game-active[data-game-mode="match"] .image-gallery {
+  display: flex;
+}
+
+body.game-active[data-game-mode="multiple-choice"] .mc-stage {
+  display: flex;
+}
+
+body.game-active[data-game-mode="multiple-choice"] .tap-instruction {
+  display: none;
+}
+
+body.game-active[data-game-mode="multiple-choice"] .lives-label,
+body.game-active[data-game-mode="multiple-choice"] .lives-value {
+  display: none;
+}
+
+body.game-active[data-game-mode="multiple-choice"] .score-board {
+  grid-template-areas:
+    "score-label score timer-label timer"
+    "category category category category";
+  grid-template-columns: auto auto auto auto;
+}
+
+body.game-active[data-game-mode="multiple-choice"] .score-board.compact {
+  grid-template-areas:
+    "score timer"
+    "category category";
+  grid-template-columns: auto auto;
 }
 
 body.game-active .score-board {
@@ -852,7 +943,8 @@ body.score-compact .category-menu {
 
 .retry-button,
 .choose-category-button,
-.try-again-button {
+.try-again-button,
+.change-mode-button {
   min-width: 150px;
   padding: 14px 20px;
   border: var(--gi-name-border-width) solid var(--gi-color-name-border);
@@ -1121,6 +1213,81 @@ body.score-compact .category-menu {
   text-shadow: none;
 }
 
+.mc-stage {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(28px, 5vw, 56px);
+  width: 100%;
+  max-width: 900px;
+  padding: var(--gi-space-gallery-padding);
+  z-index: 2;
+}
+
+.mc-image {
+  border: var(--gi-card-border-width) solid var(--gi-color-porthole-border);
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--gi-color-card-base);
+  box-shadow: var(--gi-shadow-card);
+  background-size: var(--gi-card-size-scale);
+  background-position: center;
+  background-repeat: no-repeat;
+  width: var(--gi-card-width);
+  min-width: var(--gi-card-width);
+  max-width: var(--gi-card-width);
+  aspect-ratio: 1 / 1;
+  flex: 0 0 auto;
+}
+
+.mc-choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gi-space-name-gap);
+  width: 100%;
+}
+
+.mc-choice {
+  padding: var(--gi-name-padding);
+  border: var(--gi-name-border-width) solid var(--gi-color-name-border);
+  border-radius: var(--gi-name-radius);
+  background: var(--gi-color-name-bg);
+  color: var(--gi-color-name-text);
+  box-shadow: var(--gi-shadow-name);
+  font-family: var(--gi-font-display);
+  font-size: clamp(17px, 2vw, 26px);
+  letter-spacing: var(--gi-label-letter-spacing);
+  line-height: var(--gi-label-line-height);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    transform var(--gi-duration-fast) var(--gi-ease-standard),
+    box-shadow var(--gi-duration-fast) var(--gi-ease-standard),
+    filter var(--gi-duration-fast) var(--gi-ease-standard);
+}
+
+.mc-choice:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.mc-choice:disabled {
+  cursor: default;
+}
+
+.mc-choice.correct {
+  box-shadow:
+    0 0 0 4px var(--gi-color-highlight-correct-border),
+    var(--gi-shadow-name);
+}
+
+.mc-choice.incorrect {
+  box-shadow:
+    0 0 0 4px var(--gi-color-highlight-incorrect-border),
+    var(--gi-shadow-name);
+  filter: saturate(0.7);
+}
+
 .dragging-name-ghost {
   position: fixed;
   margin: 0;
@@ -1183,7 +1350,7 @@ body.score-compact .category-menu {
     pointer-events: none;
   }
 
-  .image-gallery {
+    .image-gallery {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     justify-items: center;
@@ -1193,6 +1360,38 @@ body.score-compact .category-menu {
     width: 100%;
     max-width: 620px;
     padding: 24px 12px 50px;
+  }
+
+  .mode-selector {
+    position: relative;
+    width: calc(100vw - 24px);
+    margin-top: 68px;
+  }
+
+  .mode-button {
+    min-width: 0;
+    flex: 1 1 calc(50% - 12px);
+  }
+
+  .mc-stage {
+    gap: 24px;
+    padding: 24px 12px 50px;
+  }
+
+  .mc-image {
+    width: clamp(150px, 52vw, 280px);
+    min-width: 150px;
+    max-width: 280px;
+  }
+
+  .mc-choices {
+    gap: 12px;
+  }
+
+  .mc-choice {
+    flex: 1 1 calc(50% - 12px);
+    min-width: 0;
+    font-size: clamp(15px, 4vw, 20px);
   }
 
   .image-card {

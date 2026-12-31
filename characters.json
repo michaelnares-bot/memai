@@ -76,6 +76,11 @@
       "Picture": "howdydoody.png"
     },
     {
+      "Group": "Cowboys",
+      "Character": "Shane",
+      "Picture": "shane.jpg"
+    },
+    {
       "Group": "Aliens",
       "Character": "Predator",
       "Picture": "predator.png"

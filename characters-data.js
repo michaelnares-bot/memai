@@ -15,6 +15,7 @@ window.memaiCharactersData = {
     { Group: "Cowboys", Character: "The Bad", Picture: "thebad.png" },
     { Group: "Cowboys", Character: "The Ugly", Picture: "theugly.png" },
     { Group: "Cowboys", Character: "Howdy Doody", Picture: "howdydoody.png" },
+    { Group: "Cowboys", Character: "Shane", Picture: "shane.jpg" },
     { Group: "Aliens", Character: "Predator", Picture: "predator.png" },
     { Group: "Aliens", Character: "Yoda", Picture: "yoda.png" },
     { Group: "Aliens", Character: "Mork", Picture: "mork.png" },
